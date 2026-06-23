@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta http-equiv="Cache-control" content="public">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Lgspuan-hesapla.net</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+
+
+
+    
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="{{ url_for('static', filename='favicon.svg.png') }}">
+
+
+
+
+
+
+
+
+
+
+    <script>
+        function calculateAndSubmit() {
+            const dersler = ['turkce', 'matematik', 'fen', 'sosyal', 'din', 'ingilizce'];
+            let toplamDogru = 0, toplamYanlis = 0, toplamNet = 0;
+
+            // Mobil kontrol: 768px ve altı mobil sayılır
+            const isMobile = window.innerWidth <= 768;
+
+            dersler.forEach(ders => {
+                const dogruInput = document.querySelector(`input[name="${ders}_dogru"]`);
+                const yanlisInput = document.querySelector(`input[name="${ders}_yanlis"]`);
+                const netOutput = document.querySelector(`input[name="${ders}_net"]`);
+
+                const dogru = parseFloat(dogruInput.value) || 0;
+                const yanlis = parseFloat(yanlisInput.value) || 0;
+                const net = dogru - (yanlis / 3);
+
+                // Mobilde tam sayı, masaüstünde 2 basamak
+                netOutput.value = isMobile ? Math.floor(net) : net.toFixed(2);
+
+                toplamDogru += dogru;
+                toplamYanlis += yanlis;
+                toplamNet += net;
+            });
+
+            let katsayilar = {
+                'matematik': 4.6474,
+                'fen': 4.1179,
+                'turkce': 4.5269,
+                'sosyal': 1.9351,
+                'din': 1.9859,
+                'ingilizce': 1.6897,
+            };    
+
+            let toplamPuan = 178.0490;
+            dersler.forEach(ders => {
+                const net = parseFloat(document.querySelector(`input[name="${ders}_net"]`).value) || 0;
+                toplamPuan += net * katsayilar[ders];
+            });
+
+            document.getElementById('hesaplananPuan').textContent = toplamPuan.toFixed(4);
+            document.getElementById('toplamDogru').textContent = toplamDogru;
+            document.getElementById('toplamYanlis').textContent = toplamYanlis;
+            // Toplam net: mobilde tam sayı, masaüstünde 2 basamak
+            document.getElementById('toplamNet').textContent = isMobile ? Math.floor(toplamNet) : toplamNet.toFixed(2);
+            document.getElementById('toplamNetSayisi').textContent = `${toplamDogru} doğru, ${toplamYanlis} yanlış = ${isMobile ? Math.floor(toplamNet) : toplamNet.toFixed(2)} net`;
+        }
+
+        function clearForm() {
+            if (confirm("Formu temizlemek istediğinize emin misiniz?")) {
+                const inputs = document.querySelectorAll('input[type="number"]');
+                inputs.forEach(input => input.value = "");
+                const outputs = document.querySelectorAll('input[readonly]');
+                outputs.forEach(output => output.value = "");
+                document.getElementById('hesaplananPuan').textContent = '0';
+                document.getElementById('toplamNetSayisi').textContent = '';
+            }   
+        }     
+    </script>
+</head>
+<body>
+    
+
+<div class="baslik-kapsayici">
+    <h1 id="bnr">LGS PUAN HESAPLAMA</h1>
+</div>
+            
+<div class="form-section">
+    <form method="POST">
+        <table class="anatablo">
+            
+                <th id="dersler-baslik">Dersler</th>
+                <th id="dogru-baslik">Doğru</th>
+                <th id="yanlis-baslik">Yanlış</th>
+                <th id="net-baslik">Net</th>
+                
+            </tr>
+            <tr>
+                <td><label for="turkce">Türkçe</label></td>
+                <td><input type="number" name="turkce_dogru" min="0" placeholder="0" required></td>
+                <td><input type="number" name="turkce_yanlis" min="0" placeholder="0" required></td>
+                <td><input type="number" name="turkce_net" placeholder="0" readonly></td>
+            </tr>
+            <tr>
+                <td><label for="sosyal">T.C. İnk. Tarihi</label></td>
+                <td><input type="number" name="sosyal_dogru" min="0" placeholder="0" required></td>
+                <td><input type="number" name="sosyal_yanlis" min="0" placeholder="0" required></td>
+                <td><input type="number" name="sosyal_net" placeholder="0" readonly></td>
+            </tr>
+            <tr>
+                <td><label for="din">Din Kültürü A.B.</label></td>
+                <td><input type="number" name="din_dogru" min="0" placeholder="0" required></td>
+                <td><input type="number" name="din_yanlis" min="0" placeholder="0" required></td>
+                <td><input type="number" name="din_net" placeholder="0" readonly></td>
+            </tr>
+            <tr>
+                <td><label for="ingilizce">Yabancı Dil</label></td>
+                <td><input type="number" name="ingilizce_dogru" min="0" placeholder="0" required></td>
+                <td><input type="number" name="ingilizce_yanlis" min="0" placeholder="0" required></td>
+                <td><input type="number" name="ingilizce_net" placeholder="0" readonly></td>
+            </tr>
+            <tr>
+                <td><label for="matematik">Matematik</label></td>
+                <td><input type="number" name="matematik_dogru" min="0" placeholder="0" required></td>
+                <td><input type="number" name="matematik_yanlis" min="0" placeholder="0" required></td>
+                <td><input type="number" name="matematik_net" placeholder="0" readonly></td>
+            </tr>
+            <tr>
+                <td><label for="fen">Fen Bilimleri</label></td>
+                <td><input type="number" name="fen_dogru" min="0" placeholder="0" required></td>
+                <td><input type="number" name="fen_yanlis" min="0" placeholder="0" required></td>
+                <td><input type="number" name="fen_net" placeholder="0" readonly></td>
+            </tr>
+            <tr>
+                <td><strong>Toplam</strong></td>
+                <td id="toplamDogru">0</td>
+                <td id="toplamYanlis">0</td>
+                <td id="toplamNet">0</td>
+            </tr> 
+        </table>
+        <button id="hesapla-btn" type="button" onclick="calculateAndSubmit()">Hesapla</button>
+        <button id="temizle-btn" type="button" onclick="clearForm()">Temizle</button >
+    </form>
+    
+    <div class="result-table-wrapper">
+        <table class="result-table">
+            <thead>
+                <tr>
+                    <th rowspan="2">LGS Puanı</th>
+                    <th colspan="4">Yüzdelik Dilimi</th>
+                </tr>
+                <tr>
+                    <th>2023</th>
+                    <th>2024</th>
+                    <th>2025</th>
+                    <th>2026</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span id="hesaplananPuan">0</span></td>
+                    <td><span id="yuzdelik2023">0</span></td>
+                    <td><span id="yuzdelik2024">0</span></td>
+                    <td><span id="yuzdelik2025">0</span></td>
+                    <td><span id="yuzdelik2026">0</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+
+    </div>
+
+
+</div>
+
+<p style="margin: 5px 0; font-size: 14px; color: #d32f2f; line-height: 1.6; font-weight: 500;">
+    <span style="color: #d32f2f; font-weight: 700; margin-right: 225px;"></span>* Soru sayıları MEB'in LGS sınavında soracağı standart soru sayılarına göre yazılmıştır.
+</p>
+<p style="margin: 5px 0; font-size: 14px; color: #d32f2f; line-height: 1.6; font-weight: 500;">
+    <span style="color: #d32f2f; font-weight: 700; margin-right: 225px;"></span>** Puan bilgi amaçlı olup, herhangi bir resmi geçerliliği yoktur.
+</p>
+<p style="margin: 5px 0; font-size: 14px; color: #d32f2f; line-height: 1.6; font-weight: 500;">
+    <span style="color: #d32f2f; font-weight: 700; margin-right: 225px;"></span>*** Verilen taban puanında geçen seneki veriler referans alınmıştır.
+</p>
+
+
+<footer style="background: linear-gradient(135deg, #018021 0%, #018021 100%); border-top: 3px solid #018021; padding: 15px 10px; margin-top: 21px; margin-bottom: 200px; border-radius: 15px; max-width: 70%; margin-left: auto; margin-right: auto;">
+    <div style="max-width: 100%; margin: 0 auto;">
+        <p style="margin: 0 0 10px 0; font-size: 14px; text-align: center;">
+            <a href="{{ url_for('hak') }}" title="hak" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Hakkımızda</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('ks') }}" title="ks" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Kullanıcı Sözleşmesi</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('gı') }}" title="gı" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Gizlilik İlkeleri</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('il') }}" title="il" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">İletişim</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('lise') }}" title="lise" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Lise taban puanları</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('index') }}" title="il" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Lgs Puan Hesaplama</a>
+            
+        </p>
+        <p style="margin: 0; font-size: 12px; text-align: center; color: #bdc3c7;">&#169; 2024 Lgs puan hesapla.com</p>
+    </div>
+</footer>
+
+</body>
+</html>
+

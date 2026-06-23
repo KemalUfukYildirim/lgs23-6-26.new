@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Adıyaman LGS Okulları</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.divTable {
+    display: table;
+    width: 60%;
+      
+    margin: 20px auto;
+    border-collapse: collapse;
+    
+    background: #fff;
+}
+
+.row {
+    display: table-row;
+}
+
+.row:first-child {
+    background: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell {
+    display: table-cell;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+.row:nth-child(even):not(:first-child) {
+    background: #f2f2f2;
+}
+
+.row:not(:first-child):hover {
+    background: #e6f2ff;
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+    .divTable { display: block; }
+    .row { display: block; margin-bottom: 15px; border: 1px solid #ccc; }
+    .row:first-child { display: none; }
+    .cell {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    .cell::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Adıyaman LGS Liseleri</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Okul ara...">
+    <select id="sort">
+        <option value="">Sırala</option>
+        <option value="puan">Taban Puanı (Yüksek → Düşük)</option>
+        <option value="yuzde">Yüzdelik Dilim (Düşük → Yüksek)</option>
+    </select>
+</div>
+
+
+
+    <!-- 🔽 TÜM ADIYAMAN OKULLARI -->
+<div class="divTable" id="table">
+    <div class="row">
+        <div class="cell">Okul Adı</div>
+        <div class="cell">Okul Türü</div>
+        <div class="cell">Öğretim Şekli</div>
+        <div class="cell">Taban Puanı<br>(2026)</div>
+        <div class="cell">Yüzdelik Dilim<br>(2026)</div>
+    </div>
+
+
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HALİLİYE / Şanlıurfa Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">455.7099</div>
+        <div class="cell">3.05</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HALİLİYE / TOBB Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">434.0186</div>
+        <div class="cell">5.66</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HALİLİYE / ÇEAŞ Şanlıurfa Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">415.7617</div>
+        <div class="cell">8.24</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / KARAKÖPRÜ / Necip Fazıl Kısakürek Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">409.446</div>
+        <div class="cell">9.22</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / SİVEREK / Prof. Dr. Abdulkadir Karahan Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">407.7282</div>
+        <div class="cell">9.48</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / BİRECİK / Türkan Halit Aykılıç Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">397.4593</div>
+        <div class="cell">11.16</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HALİLİYE / Şanlıurfa Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">397.2504</div>
+        <div class="cell">11.2</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / VİRANŞEHİR / Viranşehir Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">386.6149</div>
+        <div class="cell">12.99</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HALİLİYE / Yahya Kemal Beyatlı Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">385.5095</div>
+        <div class="cell">13.19</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HALİLİYE / Mehmet Güneş Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">372.8827</div>
+        <div class="cell">15.46</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / SİVEREK / Siverek Karacadağ Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">355.4995</div>
+        <div class="cell">18.8</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / VİRANŞEHİR / Şehit Casım Yılmaz Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">352.336</div>
+        <div class="cell">19.44</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / KARAKÖPRÜ / Milli İrade Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">351.8761</div>
+        <div class="cell">19.53</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / EYYÜBİYE / Şair Nabi Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">350.7786</div>
+        <div class="cell">19.75</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / KARAKÖPRÜ / Adnan Menderes Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">349.257</div>
+        <div class="cell">20.06</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / CEYLANPINAR / Ceylanpınar Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">344.9445</div>
+        <div class="cell">20.95</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HALİLİYE / Şanlıurfa Sosyal Bilimler Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunmayan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">335.3066</div>
+        <div class="cell">23.03</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / KARAKÖPRÜ / Karaköprü Hatice Kübra Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">331.521</div>
+        <div class="cell">23.86</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / EYYÜBİYE / TES-İŞ Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">326.5578</div>
+        <div class="cell">24.99</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / SİVEREK / Siverek Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">322.4904</div>
+        <div class="cell">25.93</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HALİLİYE / Prof.Dr.Necmettin Erbakan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">320.7859</div>
+        <div class="cell">26.33</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HALİLİYE / Hacı Bozan Bozanoğlu Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">313.292</div>
+        <div class="cell">28.14</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / BİRECİK / Mehmet Adil Çulcuoğlu Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">312.8749</div>
+        <div class="cell">28.24</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / VİRANŞEHİR / Viranşehir Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">310.7992</div>
+        <div class="cell">28.75</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / SURUÇ / Suruç Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">309.2179</div>
+        <div class="cell">29.15</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HALİLİYE / Şehit Onur Kılıç Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">301.8188</div>
+        <div class="cell">31.11</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / AKÇAKALE / Akçakale Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">293.5332</div>
+        <div class="cell">33.29</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / KARAKÖPRÜ / İsmail-Nazif Bayraktar Kız Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız</div>
+        <div class="cell">290.0603</div>
+        <div class="cell">34.3</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / EYYÜBİYE / Akabe Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">288.9427</div>
+        <div class="cell">34.71</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / VİRANŞEHİR / Kemal Edip Kürkçüoğlu Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">284.2426</div>
+        <div class="cell">36.39</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HALİLİYE / Şanlıurfa Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">283.7514</div>
+        <div class="cell">36.57</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / SİVEREK / Yusuf Sami Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">282.0369</div>
+        <div class="cell">37.18</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / VİRANŞEHİR / Viranşehir Yunus Emre Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">276.3852</div>
+        <div class="cell">39.21</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HALİLİYE / Urfa Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">276.0428</div>
+        <div class="cell">39.33</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HALİLİYE / Urfa Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">257.5255</div>
+        <div class="cell">45.97</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / KARAKÖPRÜ / Karaköprü GAP Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">253.1623</div>
+        <div class="cell">47.54</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / SURUÇ / Suruç GAP Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">252.5765</div>
+        <div class="cell">47.75</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HİLVAN / El Cezeri Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">251.9773</div>
+        <div class="cell">47.96</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HALİLİYE / Urfa Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">246.2834</div>
+        <div class="cell">50.01</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / CEYLANPINAR / Ceylanpınar Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">240.4155</div>
+        <div class="cell">52.11</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / AKÇAKALE / Şehit Astsubay Halil Kanat Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">236.4073</div>
+        <div class="cell">53.55</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HARRAN / Harran Şehit İbrahim Taş Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">234.7018</div>
+        <div class="cell">54.16</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HALFETİ / Halfeti Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">232.2338</div>
+        <div class="cell">55.26</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HİLVAN / Hilvan Şair Nabi Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">225.0189</div>
+        <div class="cell">59.66</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / AKÇAKALE / Akçakale Hatice Kübra Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">217.6879</div>
+        <div class="cell">64.45</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / VİRANŞEHİR / Viranşehir Tarım Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">214.5372</div>
+        <div class="cell">66.52</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / VİRANŞEHİR / Viranşehir Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">210.5456</div>
+        <div class="cell">69.13</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / CEYLANPINAR / Ceylanpınar Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">206.2097</div>
+        <div class="cell">71.96</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / SİVEREK / El-Cabir Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">201.5806</div>
+        <div class="cell">74.99</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / AKÇAKALE / Altınbaşak Tarım Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">198.5343</div>
+        <div class="cell">76.99</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / BOZOVA / Bozova Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">198.2075</div>
+        <div class="cell">77.2</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HİLVAN / Hilvan Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">197.2347</div>
+        <div class="cell">77.84</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / BOZOVA / Bozova Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">197.013</div>
+        <div class="cell">77.98</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / EYYÜBİYE / GAP Kız Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız</div>
+        <div class="cell">196.9738</div>
+        <div class="cell">78.01</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / EYYÜBİYE / Direkli Ayhan Şahenk Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">195.5018</div>
+        <div class="cell">78.97</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / AKÇAKALE / Akçakale Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">192.3862</div>
+        <div class="cell">81.01</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / CEYLANPINAR / Ceylanpınar Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">182.836</div>
+        <div class="cell">85.04</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / EYYÜBİYE / Direkli Ayhan Şahenk Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">180.6162</div>
+        <div class="cell">85.44</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / CEYLANPINAR / Ceylanpınar Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">180.2444</div>
+        <div class="cell">85.51</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / EYYÜBİYE / Mahmut-İkbal Büyükkırcalı Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">178.2635</div>
+        <div class="cell">85.87</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HALFETİ / Halfeti Selahaddin Eyyubi Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">177.6856</div>
+        <div class="cell">85.97</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / SİVEREK / Molla Ramazan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">167.584</div>
+        <div class="cell">87.8</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / BİRECİK / Birecik Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">165.4565</div>
+        <div class="cell">88.18</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / EYYÜBİYE / Direkli Ayhan Şahenk Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">160.7677</div>
+        <div class="cell">89.03</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / SURUÇ / Suruç 11 Nisan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">154.493</div>
+        <div class="cell">90.16</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / HALİLİYE / Süleymaniye Kız Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız</div>
+        <div class="cell">153.7244</div>
+        <div class="cell">90.3</div>
+    </div>
+    <div class="row">
+        <div class="cell">ŞANLIURFA / SİVEREK / Siverek Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">152.1214</div>
+        <div class="cell">90.59</div>
+    </div>
+</div>
+
+
+<script>
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const table = document.getElementById("table");
+
+/* Arama (aynı kalabilir) */
+search.addEventListener("input", () => {
+    const val = search.value.toLowerCase();
+    document.querySelectorAll("#table .row:not(:first-child)").forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(val) ? "" : "none";
+    });
+});
+
+/* ✅ DÜZELTİLMİŞ SIRALAMA */
+sort.addEventListener("change", () => {
+    const rows = Array.from(table.querySelectorAll(".row")).slice(1);
+
+    let index;
+    let direction;
+
+    if (sort.value === "puan") {
+        index = 4;        // Taban puanı sütunu
+        direction = -1;   // Büyükten küçüğe
+    } else if (sort.value === "yuzde") {
+        index = 5;        // Yüzdelik sütunu
+        direction = 1;    // Küçükten büyüğe
+    } else {
+        return;
+    }
+
+    rows.sort((a, b) => {
+        let A = a.children[index].innerText.trim();
+        let B = b.children[index].innerText.trim();
+
+        // "-" varsa en sona at
+        if (A === "-") return 1;
+        if (B === "-") return -1;
+
+        A = parseFloat(A.replace(",", "."));
+        B = parseFloat(B.replace(",", "."));
+
+        return (A - B) * direction;
+    });
+
+    rows.forEach(row => table.appendChild(row));
+});
+</script>
+
+</body>
+</html>

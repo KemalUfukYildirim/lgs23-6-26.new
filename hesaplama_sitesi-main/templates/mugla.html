@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Adıyaman LGS Okulları</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.divTable {
+    display: table;
+    width: 60%;
+      
+    margin: 20px auto;
+    border-collapse: collapse;
+    
+    background: #fff;
+}
+
+.row {
+    display: table-row;
+}
+
+.row:first-child {
+    background: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell {
+    display: table-cell;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+.row:nth-child(even):not(:first-child) {
+    background: #f2f2f2;
+}
+
+.row:not(:first-child):hover {
+    background: #e6f2ff;
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+    .divTable { display: block; }
+    .row { display: block; margin-bottom: 15px; border: 1px solid #ccc; }
+    .row:first-child { display: none; }
+    .cell {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    .cell::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Adıyaman LGS Liseleri</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Okul ara...">
+    <select id="sort">
+        <option value="">Sırala</option>
+        <option value="puan">Taban Puanı (Yüksek → Düşük)</option>
+        <option value="yuzde">Yüzdelik Dilim (Düşük → Yüksek)</option>
+    </select>
+</div>
+
+
+
+    <!-- 🔽 TÜM ADIYAMAN OKULLARI -->
+<div class="divTable" id="table">
+    <div class="row">
+        <div class="cell">Okul Adı</div>
+        <div class="cell">Okul Türü</div>
+        <div class="cell">Öğretim Şekli</div>
+        <div class="cell">Taban Puanı<br>(2026)</div>
+        <div class="cell">Yüzdelik Dilim<br>(2026)</div>
+    </div>
+
+
+
+    <div class="row">
+        <div class="cell">MUĞLA / MENTEŞE / Menteşe Türkiye Odalar ve Borsalar Birliği Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">459.0636</div>
+        <div class="cell">2.69</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / FETHİYE / Belediye Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">452.2597</div>
+        <div class="cell">3.43</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / KÖYCEĞİZ / Köyceğiz Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">442.1552</div>
+        <div class="cell">4.61</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / MENTEŞE / Menteşe Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">431.9402</div>
+        <div class="cell">5.94</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / FETHİYE / Fethiye Ömer Özyer Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">425.6778</div>
+        <div class="cell">6.81</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / MİLAS / Sebahattin Akyüz Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">420.7</div>
+        <div class="cell">7.51</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / ORTACA / Ortaca Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">398.7681</div>
+        <div class="cell">10.95</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / BODRUM / Bodrum Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">390.0462</div>
+        <div class="cell">12.41</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / MİLAS / Milas Anadolu lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">382.4838</div>
+        <div class="cell">13.72</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / BODRUM / Bodrum Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">379.9448</div>
+        <div class="cell">14.17</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / DALAMAN / Şehit Mehmet Akif Sancar Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">369.4473</div>
+        <div class="cell">16.1</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / MARMARİS / Halıcı Ahmet Urkay Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">351.6353</div>
+        <div class="cell">19.58</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / MENTEŞE / Menteşe Sosyal Bilimler Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunmayan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">347.3358</div>
+        <div class="cell">20.45</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / FETHİYE / Fethiye Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">338.7256</div>
+        <div class="cell">22.27</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / FETHİYE / Fethiye Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">329.1763</div>
+        <div class="cell">24.38</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / YATAĞAN / Yatağan Gazi Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">317.5082</div>
+        <div class="cell">27.12</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / DATÇA / Datça Yılmaz Kardeşler Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">279.4859</div>
+        <div class="cell">38.1</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / KÖYCEĞİZ / Köyceğiz Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">263.6344</div>
+        <div class="cell">43.78</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / MENTEŞE / Muğla Şehit Ziya İlhan Dağdaş Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">235.3532</div>
+        <div class="cell">53.93</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / MENTEŞE / Muğla Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">219.6253</div>
+        <div class="cell">63.19</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / SEYDİKEMER / Şehit Alper Seven Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">214.4935</div>
+        <div class="cell">66.54</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / MENTEŞE / Muğla Şehit Ziya İlhan Dağdaş Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">208.584</div>
+        <div class="cell">70.41</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / BODRUM / Şehit Türkmen Tekin Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">192.773</div>
+        <div class="cell">80.76</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / MARMARİS / Marmaris İçmeler H. Narin Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">185.4094</div>
+        <div class="cell">84.58</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / MENTEŞE / Atatürk Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">183.7109</div>
+        <div class="cell">84.89</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / FETHİYE / Mustafa Kemal Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">183.3927</div>
+        <div class="cell">84.94</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / BODRUM / Bodrum Turgut Reis Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">182.8722</div>
+        <div class="cell">85.04</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / FETHİYE / Mustafa Kemal Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">182.688</div>
+        <div class="cell">85.07</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / BODRUM / Bodrum Turgut Reis Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">177.9742</div>
+        <div class="cell">85.92</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / MENTEŞE / Atatürk Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">175.9104</div>
+        <div class="cell">86.29</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / MENTEŞE / Şehit Mehmet Çetin Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">171.5651</div>
+        <div class="cell">87.08</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / MARMARİS / Marmaris İçmeler H. Narin Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">160.2776</div>
+        <div class="cell">89.12</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / FETHİYE / Şehit Yüzbaşı Özgür Özekin Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">156.2528</div>
+        <div class="cell">89.84</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / MARMARİS / Marmaris Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">152.9783</div>
+        <div class="cell">90.43</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / MİLAS / Şehit Murat İnci Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">152.8729</div>
+        <div class="cell">90.45</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / FETHİYE / Şehit Sümer Deniz Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">141.8136</div>
+        <div class="cell">92.45</div>
+    </div>
+    <div class="row">
+        <div class="cell">MUĞLA / FETHİYE / Şehit Yüzbaşı Özgür Özekin Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">132.7565</div>
+        <div class="cell">94.09</div>
+    </div>
+</div>
+
+<script>
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const table = document.getElementById("table");
+
+/* Arama (aynı kalabilir) */
+search.addEventListener("input", () => {
+    const val = search.value.toLowerCase();
+    document.querySelectorAll("#table .row:not(:first-child)").forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(val) ? "" : "none";
+    });
+});
+
+/* ✅ DÜZELTİLMİŞ SIRALAMA */
+sort.addEventListener("change", () => {
+    const rows = Array.from(table.querySelectorAll(".row")).slice(1);
+
+    let index;
+    let direction;
+
+    if (sort.value === "puan") {
+        index = 4;        // Taban puanı sütunu
+        direction = -1;   // Büyükten küçüğe
+    } else if (sort.value === "yuzde") {
+        index = 5;        // Yüzdelik sütunu
+        direction = 1;    // Küçükten büyüğe
+    } else {
+        return;
+    }
+
+    rows.sort((a, b) => {
+        let A = a.children[index].innerText.trim();
+        let B = b.children[index].innerText.trim();
+
+        // "-" varsa en sona at
+        if (A === "-") return 1;
+        if (B === "-") return -1;
+
+        A = parseFloat(A.replace(",", "."));
+        B = parseFloat(B.replace(",", "."));
+
+        return (A - B) * direction;
+    });
+
+    rows.forEach(row => table.appendChild(row));
+});
+</script>
+
+</body>
+</html>

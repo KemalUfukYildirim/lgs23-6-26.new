@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Adıyaman LGS Okulları</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.divTable {
+    display: table;
+    width: 60%;
+      
+    margin: 20px auto;
+    border-collapse: collapse;
+    
+    background: #fff;
+}
+
+.row {
+    display: table-row;
+}
+
+.row:first-child {
+    background: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell {
+    display: table-cell;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+.row:nth-child(even):not(:first-child) {
+    background: #f2f2f2;
+}
+
+.row:not(:first-child):hover {
+    background: #e6f2ff;
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+    .divTable { display: block; }
+    .row { display: block; margin-bottom: 15px; border: 1px solid #ccc; }
+    .row:first-child { display: none; }
+    .cell {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    .cell::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Adıyaman LGS Liseleri</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Okul ara...">
+    <select id="sort">
+        <option value="">Sırala</option>
+        <option value="puan">Taban Puanı (Yüksek → Düşük)</option>
+        <option value="yuzde">Yüzdelik Dilim (Düşük → Yüksek)</option>
+    </select>
+</div>
+
+
+
+    <!-- 🔽 TÜM ADIYAMAN OKULLARI -->
+<div class="divTable" id="table">
+    <div class="row">
+        <div class="cell">Okul Adı</div>
+        <div class="cell">Okul Türü</div>
+        <div class="cell">Öğretim Şekli</div>
+        <div class="cell">Taban Puanı<br>(2026)</div>
+        <div class="cell">Yüzdelik Dilim<br>(2026)</div>
+    </div>
+
+
+
+    <div class="row">
+        <div class="cell">KONYA / MERAM / Meram Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">479.8578</div>
+        <div class="cell">0.89</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Mahmut Sami Ramazanoğlu Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">474.3729</div>
+        <div class="cell">1.28</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Selçuklu Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">467.7864</div>
+        <div class="cell">1.86</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Karatay Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">460.3488</div>
+        <div class="cell">2.56</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Mahmut Sami Ramazanoğlu Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">454.0705</div>
+        <div class="cell">3.22</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / MERAM / Meram Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">452.6433</div>
+        <div class="cell">3.38</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / ASELSAN KONYA Meslekî ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">452.3976</div>
+        <div class="cell">3.41</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / ASELSAN KONYA Meslekî ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">444.8761</div>
+        <div class="cell">4.28</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Selçuklu Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">441.4678</div>
+        <div class="cell">4.7</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Osman Nuri Hekimoğlu Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">437.2574</div>
+        <div class="cell">5.23</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / EREĞLİ / Ereğli Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">433.2377</div>
+        <div class="cell">5.76</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Dolapoğlu Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">432.818</div>
+        <div class="cell">5.82</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Dolapoğlu Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">431.3994</div>
+        <div class="cell">6.01</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Mustafa Büyükkaplan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">428.1475</div>
+        <div class="cell">6.47</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / AKŞEHİR / Akşehir Hacı Sıddıka Baysal Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">426.8287</div>
+        <div class="cell">6.65</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Karatay TOKİ Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">423.1806</div>
+        <div class="cell">7.16</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Konya Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">421.4068</div>
+        <div class="cell">7.4</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Mehmet Tuza Pakpen Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">415.4753</div>
+        <div class="cell">8.28</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SEYDİŞEHİR / Şehit Muhsin Kiremitçi Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">413.7498</div>
+        <div class="cell">8.55</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / BEYŞEHİR / Fetullah Bayır Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">412.0414</div>
+        <div class="cell">8.81</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARAPINAR / Karapınar Murat Kurum Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">411.8684</div>
+        <div class="cell">8.84</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Konya Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">410.6487</div>
+        <div class="cell">9.03</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / MERAM / Konya Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">408.0366</div>
+        <div class="cell">9.43</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / ILGIN / Ilgın Ticaret Borsası Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">406.4935</div>
+        <div class="cell">9.68</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Mehmet Tuza Pakpen Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">400.3753</div>
+        <div class="cell">10.69</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / MERAM / Şükrü Doruk Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">394.1034</div>
+        <div class="cell">11.72</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / EREĞLİ / Ereğli Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">392.5292</div>
+        <div class="cell">11.98</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / ÇUMRA / Haydar-Fadim Kocaer Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">388.9824</div>
+        <div class="cell">12.59</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Konya Türk Telekom Sosyal Bilimler Lisesi</div>
+        <div class="cell">Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">386.5754</div>
+        <div class="cell">13</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SEYDİŞEHİR / Seydişehir Seyyid Harun Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">386.2164</div>
+        <div class="cell">13.06</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KULU / Kulu Fahrettin Koca Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">383.022</div>
+        <div class="cell">13.63</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Adil Karaağaç Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">379.3029</div>
+        <div class="cell">14.28</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / MERAM / Tahir Büyükkörükçü Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">374.9609</div>
+        <div class="cell">15.08</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Kılıçarslan Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">368.0377</div>
+        <div class="cell">16.36</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Prof.Dr.Ömer Dinçer Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">367.2733</div>
+        <div class="cell">16.5</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / AKŞEHİR / Şehit Zeynep Sağır Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">366.6642</div>
+        <div class="cell">16.62</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Adil Karaağaç Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">364.9535</div>
+        <div class="cell">16.95</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Hacıveyiszade Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">364.7213</div>
+        <div class="cell">16.99</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Mehmet Tuza Pakpen Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">363.4682</div>
+        <div class="cell">17.24</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Ayşe – Kemal İnanç Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">362.7462</div>
+        <div class="cell">17.38</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / BEYŞEHİR / Beyşehir Cahit Zarifoğlu Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">359.8456</div>
+        <div class="cell">17.93</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Adil Karaağaç Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">359.0722</div>
+        <div class="cell">18.08</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARAPINAR / Karapınar İbrahim Gündüz Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">358.7402</div>
+        <div class="cell">18.15</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Uluslararası Mevlana Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">353.6974</div>
+        <div class="cell">19.16</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / EREĞLİ / İvriz Sosyal Bilimler Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunmayan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">352.5106</div>
+        <div class="cell">19.4</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Adil Karaağaç Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">348.135</div>
+        <div class="cell">20.28</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Kılıçarslan Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">348.0431</div>
+        <div class="cell">20.3</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Buhari Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">343.4009</div>
+        <div class="cell">21.28</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / ILGIN / Ilgın Şehit Bekir Şenyiğit Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">341.4886</div>
+        <div class="cell">21.68</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / CİHANBEYLİ / Cihanbeyli Güven Belgin Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">341.1117</div>
+        <div class="cell">21.76</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Adil Karaağaç Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">340.6697</div>
+        <div class="cell">21.86</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / AKŞEHİR / Akşehir Tarık Buğra Sosyal Bilimler Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunmayan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">340.4804</div>
+        <div class="cell">21.9</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Atatürk Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">333.8516</div>
+        <div class="cell">23.35</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Adil Karaağaç Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">330.129</div>
+        <div class="cell">24.17</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Hacıveyiszade Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">326.5657</div>
+        <div class="cell">24.99</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / AKŞEHİR / Akşehir Tarık Buğra Sosyal Bilimler Lisesi</div>
+        <div class="cell">Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">320.2501</div>
+        <div class="cell">26.46</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / EREĞLİ / İvriz Sosyal Bilimler Lisesi</div>
+        <div class="cell">Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">319.6398</div>
+        <div class="cell">26.61</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / ÇUMRA / Çumra Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">316.9926</div>
+        <div class="cell">27.25</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / BOZKIR / Bozkır Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">316.2338</div>
+        <div class="cell">27.43</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / MERAM / Şehit Mehmet- Lütfi Gülşen Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">312.4521</div>
+        <div class="cell">28.35</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Türk Telekom Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">310.5483</div>
+        <div class="cell">28.81</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Selçuklu Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">296.1821</div>
+        <div class="cell">32.59</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KULU / Kulu Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">292.6024</div>
+        <div class="cell">33.54</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Çumralıoğlu Vakfı Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">292.4568</div>
+        <div class="cell">33.57</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / EREĞLİ / Fatih Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">289.4337</div>
+        <div class="cell">34.53</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / MERAM / Rukiye Mehmet Akış Fen ve Teknoloji Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">289.4193</div>
+        <div class="cell">34.53</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Kılıçarslan Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">288.6843</div>
+        <div class="cell">34.8</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / EREĞLİ / Şehit Emre Dut Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">287.0124</div>
+        <div class="cell">35.4</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Selçuklu Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">286.2284</div>
+        <div class="cell">35.68</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Selçuklu Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">282.183</div>
+        <div class="cell">37.13</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KADINHANI / Kadınhanı Zeki Altındağ Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">278.7232</div>
+        <div class="cell">38.37</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Mahmud Celaleddin Ökten Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">277.8961</div>
+        <div class="cell">38.67</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / BEYŞEHİR / Şehit Türkan Tekin Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">274.6068</div>
+        <div class="cell">39.85</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Adil Karaağaç Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">272.5803</div>
+        <div class="cell">40.57</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / EREĞLİ / Şehit Nurullah Seçen Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">268.4414</div>
+        <div class="cell">42.06</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Karatay Ticaret Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">264.3196</div>
+        <div class="cell">43.54</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARAPINAR / Osman Hulusi Ateş Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">246.106</div>
+        <div class="cell">50.07</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / MERAM / Konya Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">242.9929</div>
+        <div class="cell">51.19</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SARAYÖNÜ / Sarayönü Mehmet-Emine Akdoğan Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">240.2151</div>
+        <div class="cell">52.18</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Adil Karaağaç Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">233.6949</div>
+        <div class="cell">54.52</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Karatay Borsa İstanbul Gazi Mustafa Kemal Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">231.2555</div>
+        <div class="cell">55.75</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / MERAM / Konya Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">229.9908</div>
+        <div class="cell">56.4</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Karatay Borsa İstanbul Gazi Mustafa Kemal Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">217.0985</div>
+        <div class="cell">64.84</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / AKŞEHİR / Nasrettin Hoca Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">208.8415</div>
+        <div class="cell">70.24</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / EREĞLİ / Ereğli Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">208.6014</div>
+        <div class="cell">70.4</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / EREĞLİ / TOKİ Şehit Hidayet Erdoğan Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">208.3589</div>
+        <div class="cell">70.56</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Karatay Aykent Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">198.6865</div>
+        <div class="cell">76.89</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / BEYŞEHİR / Huğlu Savunma Sanayi Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">197.2534</div>
+        <div class="cell">77.82</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / ÇUMRA / Çumra Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">197.1299</div>
+        <div class="cell">77.91</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Celaleddin Karatay Tarım Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">196.8904</div>
+        <div class="cell">78.06</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SEYDİŞEHİR / Seydişehir Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">194.813</div>
+        <div class="cell">79.42</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KULU / Kulu Şehitleri Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">194.585</div>
+        <div class="cell">79.57</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SEYDİŞEHİR / Seydişehir Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">190.8556</div>
+        <div class="cell">82.02</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / BEYŞEHİR / Beyşehir Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">189.9855</div>
+        <div class="cell">82.65</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SEYDİŞEHİR / Seydişehir Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">183.4721</div>
+        <div class="cell">84.93</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / EREĞLİ / TOKİ Şehit Hidayet Erdoğan Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">181.6255</div>
+        <div class="cell">85.26</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / AKŞEHİR / Nasrettin Hoca Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">178.6179</div>
+        <div class="cell">85.81</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SARAYÖNÜ / Mehmet Büyükeğen Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">176.1974</div>
+        <div class="cell">86.24</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Celaleddin Karatay Tarım Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">175.4889</div>
+        <div class="cell">86.37</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / CİHANBEYLİ / Cihanbeyli Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">171.4671</div>
+        <div class="cell">87.1</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / DOĞANHİSAR / Doğanhisar Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">168.0023</div>
+        <div class="cell">87.72</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Karatay Aykent Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">167.7469</div>
+        <div class="cell">87.77</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / BEYŞEHİR / Huğlu Savunma Sanayi Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">165.2003</div>
+        <div class="cell">88.23</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / YUNAK / Yunak Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">163.4876</div>
+        <div class="cell">88.54</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Türk Anadolu Vakfı Hafız Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">162.533</div>
+        <div class="cell">88.71</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Fatih Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">162.2532</div>
+        <div class="cell">88.76</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / ÇUMRA / Çumra Çatalhöyük Tarım Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">161.2438</div>
+        <div class="cell">88.94</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / MERAM / Konya Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">159.8067</div>
+        <div class="cell">89.2</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KADINHANI / Ziya Aydın Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">159.4377</div>
+        <div class="cell">89.27</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / KARATAY / Celaleddin Karatay Tarım Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">158.3606</div>
+        <div class="cell">89.46</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / EREĞLİ / İvriz Tarım Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">153.6032</div>
+        <div class="cell">90.32</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / SELÇUKLU / Fatih Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">150.5832</div>
+        <div class="cell">90.87</div>
+    </div>
+    <div class="row">
+        <div class="cell">KONYA / BEYŞEHİR / Üzümlü Savunma Sanayi Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">146.0428</div>
+        <div class="cell">91.69</div>
+    </div>
+</div>
+
+<script>
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const table = document.getElementById("table");
+
+/* Arama (aynı kalabilir) */
+search.addEventListener("input", () => {
+    const val = search.value.toLowerCase();
+    document.querySelectorAll("#table .row:not(:first-child)").forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(val) ? "" : "none";
+    });
+});
+
+/* ✅ DÜZELTİLMİŞ SIRALAMA */
+sort.addEventListener("change", () => {
+    const rows = Array.from(table.querySelectorAll(".row")).slice(1);
+
+    let index;
+    let direction;
+
+    if (sort.value === "puan") {
+        index = 4;        // Taban puanı sütunu
+        direction = -1;   // Büyükten küçüğe
+    } else if (sort.value === "yuzde") {
+        index = 5;        // Yüzdelik sütunu
+        direction = 1;    // Küçükten büyüğe
+    } else {
+        return;
+    }
+
+    rows.sort((a, b) => {
+        let A = a.children[index].innerText.trim();
+        let B = b.children[index].innerText.trim();
+
+        // "-" varsa en sona at
+        if (A === "-") return 1;
+        if (B === "-") return -1;
+
+        A = parseFloat(A.replace(",", "."));
+        B = parseFloat(B.replace(",", "."));
+
+        return (A - B) * direction;
+    });
+
+    rows.forEach(row => table.appendChild(row));
+});
+</script>
+
+</body>
+</html>

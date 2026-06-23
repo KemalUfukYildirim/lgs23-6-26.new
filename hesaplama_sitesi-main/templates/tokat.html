@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Adıyaman LGS Okulları</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.divTable {
+    display: table;
+    width: 60%;
+      
+    margin: 20px auto;
+    border-collapse: collapse;
+    
+    background: #fff;
+}
+
+.row {
+    display: table-row;
+}
+
+.row:first-child {
+    background: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell {
+    display: table-cell;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+.row:nth-child(even):not(:first-child) {
+    background: #f2f2f2;
+}
+
+.row:not(:first-child):hover {
+    background: #e6f2ff;
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+    .divTable { display: block; }
+    .row { display: block; margin-bottom: 15px; border: 1px solid #ccc; }
+    .row:first-child { display: none; }
+    .cell {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    .cell::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Adıyaman LGS Liseleri</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Okul ara...">
+    <select id="sort">
+        <option value="">Sırala</option>
+        <option value="puan">Taban Puanı (Yüksek → Düşük)</option>
+        <option value="yuzde">Yüzdelik Dilim (Düşük → Yüksek)</option>
+    </select>
+</div>
+
+
+
+    <!-- 🔽 TÜM ADIYAMAN OKULLARI -->
+<div class="divTable" id="table">
+    <div class="row">
+        <div class="cell">Okul Adı</div>
+        <div class="cell">Okul Türü</div>
+        <div class="cell">Öğretim Şekli</div>
+        <div class="cell">Taban Puanı<br>(2026)</div>
+        <div class="cell">Yüzdelik Dilim<br>(2026)</div>
+    </div>
+
+    <div class="row">
+        <div class="cell">TOKAT / MERKEZ / Tokat Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">466.8862</div>
+        <div class="cell">1.93</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / MERKEZ / Gazi Osman Paşa Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">437.2801</div>
+        <div class="cell">5.22</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / ERBAA / Yılmaz Kayalar Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">417.928</div>
+        <div class="cell">7.92</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / MERKEZ / Tokat Borsa İstanbul Sosyal Bilimler Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunmayan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">402.9118</div>
+        <div class="cell">10.27</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / ZİLE / Zile Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">389.1642</div>
+        <div class="cell">12.56</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / MERKEZ / Tokat Borsa İstanbul Sosyal Bilimler Lisesi</div>
+        <div class="cell">Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">387.0691</div>
+        <div class="cell">12.91</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / ERBAA / Erbaa Merkez Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">383.8192</div>
+        <div class="cell">13.49</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / MERKEZ / Uluslararası Tokat Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">382.4363</div>
+        <div class="cell">13.73</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / TURHAL / Turhal Şeker Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">380.4128</div>
+        <div class="cell">14.09</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / NİKSAR / Niksar Prof. Dr. Mustafa Erol Turaçlı Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">372.2348</div>
+        <div class="cell">15.58</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / MERKEZ / M.Emin Saraç Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">337.7134</div>
+        <div class="cell">22.5</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / REŞADİYE / Reşadiye Borsa İstanbul Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">325.0089</div>
+        <div class="cell">25.35</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / TURHAL / 15 Temmuz Şehit Ferhat Koç Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">280.1392</div>
+        <div class="cell">37.86</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / MERKEZ / Tokat Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">258.2594</div>
+        <div class="cell">45.71</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / ERBAA / Erbaa Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">231.2437</div>
+        <div class="cell">55.76</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / MERKEZ / Tokat Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">223.0805</div>
+        <div class="cell">60.93</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / MERKEZ / Cumhuriyet Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">215.6212</div>
+        <div class="cell">65.81</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / ARTOVA / Artova Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">209.8626</div>
+        <div class="cell">69.57</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / MERKEZ / Tokat Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">195.6962</div>
+        <div class="cell">78.84</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / MERKEZ / Zübeyde Hanım Kız Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız</div>
+        <div class="cell">192.3058</div>
+        <div class="cell">81.06</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / MERKEZ / Zübeyde Hanım Kız Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız</div>
+        <div class="cell">185.7208</div>
+        <div class="cell">84.52</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / ZİLE / Zile Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">167.821</div>
+        <div class="cell">87.75</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / MERKEZ / Tokat Gaziosmanpaşa Üniversitesi Tarım Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">167.3235</div>
+        <div class="cell">87.84</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / MERKEZ / Cumhuriyet Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">167.0883</div>
+        <div class="cell">87.89</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / MERKEZ / Tokat Gaziosmanpaşa Üniversitesi Tarım Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">166.9351</div>
+        <div class="cell">87.91</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / ERBAA / Erbaa Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">161.3649</div>
+        <div class="cell">88.92</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / MERKEZ / Yeşilırmak Ticaret Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">157.8335</div>
+        <div class="cell">89.56</div>
+    </div>
+    <div class="row">
+        <div class="cell">TOKAT / NİKSAR / 15 Temmuz Şehit Erdem Diker Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">139.6589</div>
+        <div class="cell">92.84</div>
+    </div>
+</div>
+
+<script>
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const table = document.getElementById("table");
+
+/* Arama (aynı kalabilir) */
+search.addEventListener("input", () => {
+    const val = search.value.toLowerCase();
+    document.querySelectorAll("#table .row:not(:first-child)").forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(val) ? "" : "none";
+    });
+});
+
+/* ✅ DÜZELTİLMİŞ SIRALAMA */
+sort.addEventListener("change", () => {
+    const rows = Array.from(table.querySelectorAll(".row")).slice(1);
+
+    let index;
+    let direction;
+
+    if (sort.value === "puan") {
+        index = 4;        // Taban puanı sütunu
+        direction = -1;   // Büyükten küçüğe
+    } else if (sort.value === "yuzde") {
+        index = 5;        // Yüzdelik sütunu
+        direction = 1;    // Küçükten büyüğe
+    } else {
+        return;
+    }
+
+    rows.sort((a, b) => {
+        let A = a.children[index].innerText.trim();
+        let B = b.children[index].innerText.trim();
+
+        // "-" varsa en sona at
+        if (A === "-") return 1;
+        if (B === "-") return -1;
+
+        A = parseFloat(A.replace(",", "."));
+        B = parseFloat(B.replace(",", "."));
+
+        return (A - B) * direction;
+    });
+
+    rows.forEach(row => table.appendChild(row));
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Çanakkale LGS Okulları</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.divTable {
+    display: table;
+    width: 60%;
+      
+    margin: 20px auto;
+    border-collapse: collapse;
+    
+    background: #fff;
+}
+
+.row {
+    display: table-row;
+}
+
+.row:first-child {
+    background: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell {
+    display: table-cell;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+.row:nth-child(even):not(:first-child) {
+    background: #f2f2f2;
+}
+
+.row:not(:first-child):hover {
+    background: #e6f2ff;
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+    .divTable { display: block; }
+    .row { display: block; margin-bottom: 15px; border: 1px solid #ccc; }
+    .row:first-child { display: none; }
+    .cell {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    .cell::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Çanakkale LGS Liseleri</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Okul ara...">
+    <select id="sort">
+        <option value="">Sırala</option>
+        <option value="puan">Taban Puanı (Yüksek → Düşük)</option>
+        <option value="yuzde">Yüzdelik Dilim (Düşük → Yüksek)</option>
+    </select>
+</div>
+
+
+
+<div class="divTable">
+    <div class="row">
+        <div class="cell">Okul Adı</div>
+        <div class="cell">Okul Türü</div>
+        <div class="cell">Öğretim Şekli</div>
+        <div class="cell">Taban Puanı<br>(2026)</div>
+        <div class="cell">Yüzdelik Dilim<br>(2026)</div>
+    </div>
+    <div class="row">
+        <div class="cell">ÇANAKKALE / MERKEZ / Çanakkale Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">455.3933</div>
+        <div class="cell">3.08</div>
+    </div>
+    <div class="row">
+        <div class="cell">ÇANAKKALE / BİGA / Biga İÇDAŞ Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">437.4089</div>
+        <div class="cell">5.21</div>
+    </div>
+    <div class="row">
+        <div class="cell">ÇANAKKALE / GELİBOLU / Gelibolu Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">410.5339</div>
+        <div class="cell">9.05</div>
+    </div>
+    <div class="row">
+        <div class="cell">ÇANAKKALE / ÇAN / Çan Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">406.0504</div>
+        <div class="cell">9.75</div>
+    </div>
+    <div class="row">
+        <div class="cell">ÇANAKKALE / MERKEZ / Merkez Çanakkale Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">404.9644</div>
+        <div class="cell">9.93</div>
+    </div>
+    <div class="row">
+        <div class="cell">ÇANAKKALE / AYVACIK / Ayvacık Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">388.2961</div>
+        <div class="cell">12.7</div>
+    </div>
+    <div class="row">
+        <div class="cell">ÇANAKKALE / YENİCE / Yenice Vali Muhterem İnce Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">383.4253</div>
+        <div class="cell">13.56</div>
+    </div>
+    <div class="row">
+        <div class="cell">ÇANAKKALE / MERKEZ / Çanakkale Türkiye Odalar ve Borsalar Birliği Sosyal Bilimler Lisesi</div>
+        <div class="cell">Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">364.2826</div>
+        <div class="cell">17.08</div>
+    </div>
+    <div class="row">
+        <div class="cell">ÇANAKKALE / MERKEZ / Çanakkale Türkiye Odalar ve Borsalar Birliği Sosyal Bilimler Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunmayan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">347.0981</div>
+        <div class="cell">20.5</div>
+    </div>
+    <div class="row">
+        <div class="cell">ÇANAKKALE / MERKEZ / Tacettin Aslan Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">345.0134</div>
+        <div class="cell">20.94</div>
+    </div>
+    <div class="row">
+        <div class="cell">ÇANAKKALE / MERKEZ / Tacettin Aslan Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">337.124</div>
+        <div class="cell">22.63</div>
+    </div>
+    <div class="row">
+        <div class="cell">ÇANAKKALE / MERKEZ / Çanakkale Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">266.8752</div>
+        <div class="cell">42.62</div>
+    </div>
+    <div class="row">
+        <div class="cell">ÇANAKKALE / MERKEZ / Çanakkale Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">262.6199</div>
+        <div class="cell">44.15</div>
+    </div>
+    <div class="row">
+        <div class="cell">ÇANAKKALE / BİGA / İÇDAŞ Biga Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">245.6862</div>
+        <div class="cell">50.22</div>
+    </div>
+    <div class="row">
+        <div class="cell">ÇANAKKALE / MERKEZ / Çanakkale Kepez Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">206.5296</div>
+        <div class="cell">71.76</div>
+    </div>
+    <div class="row">
+        <div class="cell">ÇANAKKALE / MERKEZ / Çanakkale Kepez Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">202.9194</div>
+        <div class="cell">74.12</div>
+    </div>
+    <div class="row">
+        <div class="cell">ÇANAKKALE / BİGA / Biga Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">182.4344</div>
+        <div class="cell">85.12</div>
+    </div>
+</div>
+
+
+<script>
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const table = document.getElementById("table");
+
+/* Arama (aynı kalabilir) */
+search.addEventListener("input", () => {
+    const val = search.value.toLowerCase();
+    document.querySelectorAll("#table .row:not(:first-child)").forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(val) ? "" : "none";
+    });
+});
+
+/* ✅ DÜZELTİLMİŞ SIRALAMA */
+sort.addEventListener("change", () => {
+    const rows = Array.from(table.querySelectorAll(".row")).slice(1);
+
+    let index;
+    let direction;
+
+    if (sort.value === "puan") {
+        index = 4;        // Taban puanı sütunu
+        direction = -1;   // Büyükten küçüğe
+    } else if (sort.value === "yuzde") {
+        index = 5;        // Yüzdelik sütunu
+        direction = 1;    // Küçükten büyüğe
+    } else {
+        return;
+    }
+
+    rows.sort((a, b) => {
+        let A = a.children[index].innerText.trim();
+        let B = b.children[index].innerText.trim();
+
+        // "-" varsa en sona at
+        if (A === "-") return 1;
+        if (B === "-") return -1;
+
+        A = parseFloat(A.replace(",", "."));
+        B = parseFloat(B.replace(",", "."));
+
+        return (A - B) * direction;
+    });
+
+    rows.forEach(row => table.appendChild(row));
+});
+</script>
+
+</body>
+</html>

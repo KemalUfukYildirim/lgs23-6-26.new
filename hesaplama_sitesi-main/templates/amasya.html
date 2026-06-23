@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Adıyaman LGS Okulları</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.divTable {
+    display: table;
+    width: 60%;
+      
+    margin: 20px auto;
+    border-collapse: collapse;
+    
+    background: #fff;
+}
+
+.row {
+    display: table-row;
+}
+
+.row:first-child {
+    background: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell {
+    display: table-cell;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+.row:nth-child(even):not(:first-child) {
+    background: #f2f2f2;
+}
+
+.row:not(:first-child):hover {
+    background: #e6f2ff;
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+    .divTable { display: block; }
+    .row { display: block; margin-bottom: 15px; border: 1px solid #ccc; }
+    .row:first-child { display: none; }
+    .cell {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    .cell::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Adıyaman LGS Liseleri</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Okul ara...">
+    <select id="sort">
+        <option value="">Sırala</option>
+        <option value="puan">Taban Puanı (Yüksek → Düşük)</option>
+        <option value="yuzde">Yüzdelik Dilim (Düşük → Yüksek)</option>
+    </select>
+</div>
+
+
+
+    <!-- 🔽 TÜM ADIYAMAN OKULLARI -->
+<div class="divTable" id="table">
+    <div class="row">
+        <div class="cell">Okul Adı</div>
+        <div class="cell">Okul Türü</div>
+        <div class="cell">Öğretim Şekli</div>
+        <div class="cell">Taban Puanı<br>(2026)</div>
+        <div class="cell">Yüzdelik Dilim<br>(2026)</div>
+    </div>
+    <div class="row">
+        <div class="cell">AMASYA / MERKEZ / Macit Zeren Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">452.546</div>
+        <div class="cell">3.4</div>
+    </div>
+    <div class="row">
+        <div class="cell">AMASYA / MERZİFON / Merzifon Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">445.2474</div>
+        <div class="cell">4.23</div>
+    </div>
+    <div class="row">
+        <div class="cell">AMASYA / SULUOVA / Şehit Hüseyin Kavaklı Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">426.7812</div>
+        <div class="cell">6.65</div>
+    </div>
+    <div class="row">
+        <div class="cell">AMASYA / MERKEZ / Türk Telekom Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">412.3038</div>
+        <div class="cell">8.77</div>
+    </div>
+    <div class="row">
+        <div class="cell">AMASYA / MERKEZ / Amasya Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">374.8031</div>
+        <div class="cell">15.11</div>
+    </div>
+    <div class="row">
+        <div class="cell">AMASYA / MERKEZ / Amasya Sosyal Bilimler Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunmayan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">355.2655</div>
+        <div class="cell">18.84</div>
+    </div>
+    <div class="row">
+        <div class="cell">AMASYA / SULUOVA / Şehit Osman Karakuş Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">299.758</div>
+        <div class="cell">31.65</div>
+    </div>
+    <div class="row">
+        <div class="cell">AMASYA / SULUOVA / Şehit Süleyman Aydın Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">282.4045</div>
+        <div class="cell">37.05</div>
+    </div>
+    <div class="row">
+        <div class="cell">AMASYA / MERKEZ / Şehit Gültekin Tırpan Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">228.2209</div>
+        <div class="cell">57.56</div>
+    </div>
+    <div class="row">
+        <div class="cell">AMASYA / MERZİFON / Şehit Ahmet Özsoy Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">210.8726</div>
+        <div class="cell">68.91</div>
+    </div>
+    <div class="row">
+        <div class="cell">AMASYA / MERKEZ / Amasya Borsa İstanbul Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">206.2751</div>
+        <div class="cell">71.92</div>
+    </div>
+    <div class="row">
+        <div class="cell">AMASYA / TAŞOVA / Şehit Bekir Özdemir Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">178.5897</div>
+        <div class="cell">85.81</div>
+    </div>
+    <div class="row">
+        <div class="cell">AMASYA / MERZİFON / Merzifon Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">166.4546</div>
+        <div class="cell">88</div>
+    </div>
+    <div class="row">
+        <div class="cell">AMASYA / MERKEZ / Amasya Borsa İstanbul Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">160.6034</div>
+        <div class="cell">89.06</div>
+    </div>
+    <div class="row">
+        <div class="cell">AMASYA / MERKEZ / Gökhöyük Şehit Cemalettin Özdemir Tarım Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">155.1379</div>
+        <div class="cell">90.04</div>
+    </div>
+    <div class="row">
+        <div class="cell">AMASYA / MERZİFON / Merzifon Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">140.9556</div>
+        <div class="cell">92.61</div>
+    </div>
+</div>
+
+<script>
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const table = document.getElementById("table");
+
+/* Arama (aynı kalabilir) */
+search.addEventListener("input", () => {
+    const val = search.value.toLowerCase();
+    document.querySelectorAll("#table .row:not(:first-child)").forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(val) ? "" : "none";
+    });
+});
+
+/* ✅ DÜZELTİLMİŞ SIRALAMA */
+sort.addEventListener("change", () => {
+    const rows = Array.from(table.querySelectorAll(".row")).slice(1);
+
+    let index;
+    let direction;
+
+    if (sort.value === "puan") {
+        index = 4;        // Taban puanı sütunu
+        direction = -1;   // Büyükten küçüğe
+    } else if (sort.value === "yuzde") {
+        index = 5;        // Yüzdelik sütunu
+        direction = 1;    // Küçükten büyüğe
+    } else {
+        return;
+    }
+
+    rows.sort((a, b) => {
+        let A = a.children[index].innerText.trim();
+        let B = b.children[index].innerText.trim();
+
+        // "-" varsa en sona at
+        if (A === "-") return 1;
+        if (B === "-") return -1;
+
+        A = parseFloat(A.replace(",", "."));
+        B = parseFloat(B.replace(",", "."));
+
+        return (A - B) * direction;
+    });
+
+    rows.forEach(row => table.appendChild(row));
+});
+</script>
+
+</body>
+</html>

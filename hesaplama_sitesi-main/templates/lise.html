@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-control" content="public">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kullanıcı Sözleşmesi - LGS Puan Hesaplama</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="icon"
+          type="image/svg+xml"
+          href="{{ url_for('static', filename='favicon.svg.png') }}">
+        <header class="main-header">
+
+    </header>
+</head>
+<body style="background-color: #F8F9FA;">
+
+    <header class="main-header">
+        
+        <h2 id="jm"></h2>
+    </header>
+    
+
+        <ul id="jhs">
+                <main class="main-content">
+       
+        <img src="{{ url_for('static', filename='d.svg') }}" alt="Resim" style="width: 60%; max-width: 450px; margin: 20px auto;  text-align: left;">
+        
+
+
+
+        <!-- <p class="intro">Türkiye genelindeki liselerin MEB tarafından açıklanan taban puanları ve yüzdelik dilimleri.</p> -->
+         <H5 id="wq">2026 Lise Taban Puanları, Yüzdelik Dilimleri, LGS Taban puanları 2026 , İllere Göre Lise Puanları 2026, LGS Yerleştirme Puanları 2026, Fen Liseleri, Anadolu Liseleri, Meslek Liseleri, Anadolu Öğretmen Liseler</h5>
+         <a href="{{ url_for('lise') }}" title="lise" style="color: #ecf0f1; text-decoration: none; font-weight: 600;"><h5 id="ke">2026 Lise Taban Puanlarına ulaşmak için buraya tıklayın.</h5></a>
+         <H5 id="wq"> SİTEMİZDE BULUNAN BÜTÜN VERİLERİN HEPSİ EN SON GÜNCEL VERİLERDİR.KAYNAĞIMIZ MEB’İN İNTERNET SİTESİDİR.HERKESE BAŞARILAR DİLERİZ.,.</h5>
+            <div id="3stn">
+                <ul id="3st">
+             <li><a href="{{ url_for('il_sayfasi', il='istanbul') }}" title="istanbul">2026 Tüm Fen Liseleri Taban Puanları ve Yüzdelik Dilimleri</a></li>
+             <li><a href="{{ url_for('il_sayfasi', il='istanbul') }}" title="istanbul">2026 En İyi 100 Anadolu Lisesi</a></li>
+             <li><a href="{{ url_for('il_sayfasi', il='istanbul') }}" title="istanbul">2026 En İyi 100 Lise</a></li>
+             </ul>
+             </div>
+             <h1 class="page-title">İşte il il Türkiye'deki tüm Liselerin Taban Puanları ve Yüzdelik Dilimleri:</h1>
+            <li><a href="{{ url_for('il_sayfasi', il='istanbul') }}" title="istanbul">İstanbul Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='ankara') }}" title="ankara">Ankara Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='izmir') }}" title="izmir">İzmir Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='bursa') }}" title="bursas">Bursa Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='adana') }}" title="adana">Adana Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='adiyaman') }}" title="adiyaman">Adıyaman Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='afyon') }}" title="afyonkarahisar">Afyonkarahisar Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='agri') }}" title="agri">Ağrı Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            
+            <li><a href="{{ url_for('il_sayfasi', il='amasya') }}" title="amasya">Amasya Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='antalya') }}" title="antalya">Antalya Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='ardahan') }}" title="ardahan">Ardahan Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='artvin') }}" title="artvin">Artvin Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='aydin') }}" title="aydin">Aydın Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='balıkesir') }}" title="balıkesir">Balıkesir Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+           
+            <li><a href="{{ url_for('il_sayfasi', il='batman') }}" title="batman">Batman Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='bayburt') }}" title="bayburt">Bayburt Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='bartın') }}" title="bartın">Bartın Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='bilecik') }}" title="bilecik">Bilecik Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='bingöl') }}" title="bingöl">Bingöl Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='bitlis') }}" title="bitlis">Bitlis Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='bolu') }}" title="bolu">Bolu Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='burdur') }}" title="burdur">Burdur Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+             <li><a href="{{ url_for('il_sayfasi', il='canakkale') }}" title="canakkale">Çanakkale Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Çankırı Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='giresun') }}" title="giresun">Giresun Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Denizli Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Diyarbakır Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='duzce') }}" title="duzce">Düzce Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='edirne') }}" title="edirne">Edirne Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='elagzig') }}" title="elagzig">Elazığ Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Erzincan Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Erzurum Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Eskişehir Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Gaziantep Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+           
+            <li><a href="#">Gümüşhane Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Hakkari Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Hatay Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='igdir') }}" title="igdir">Iğdır Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Isparta Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Kahramanmaraş Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='karabuk') }}" title="karabuk">Karabük Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Karaman Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Kars Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='kastamonu') }}" title="kastamonu">Kastamonu Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='kayseri') }}" title="kayseri">Kayseri Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Kırıkkale Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='kilis') }}" title="kilis">Kilis Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='kirsehir') }}" title="kirsehir">Kırşehir Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='kırklareli') }}" title="kırklareli">Kırklareli Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Kocaeli Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='konya') }}" title="konya">Konya Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+             <li><a href="{{ url_for('il_sayfasi', il='kutahya') }}" title="kutahya">Kütahya Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='malatya') }}" title="malatya">Malatya Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='mus') }}" title="mus">Muş Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='mersin') }}" title="mersin">Mersin Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Mardin Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='mugla') }}" title="mugla">Muğla Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='manisa') }}" title="manisa">Manisa Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Nevşehir Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Niğde Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Ordu Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='rize') }}" title="rize">Rize Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='osmaniye') }}" title="osmaniye">Osmaniye Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            
+            <li><a href="{{ url_for('il_sayfasi', il='sakarya') }}" title="sakarya">Sakarya Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='sinop') }}" title="sinop">Sinop Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="#">Samsun Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='siirt') }}" title="siirt">Siirt Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            
+            <li><a href="#">Sivas Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='sanliurfa') }}" title="sanliurfa">Şanlıurfa Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='sirnak') }}" title="sirnak">Şırnak Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='tekirdag') }}" title="tekirdag">Tekirdağ Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='tokat') }}" title="tokat">Tokat Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='trabzon') }}" title="trabzon">Trabzon Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='tunceli') }}" title="tunceli">Tunceli Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='usak') }}" title="usak">Uşak Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='van') }}" title="van">Van Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='yalova') }}" title="yalova">Yalova Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='yozgat') }}" title="yozgat">Yozgat Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+            <li><a href="{{ url_for('il_sayfasi', il='zonguldak') }}" title="zonguldak">Zonguldak Liseleri Taban Puanları Yüzdelik Dilimleri</a></li>
+        </ul>
+        </div>
+    </main>
+
+
+<footer style="background: linear-gradient(135deg, #018021 0%, #018021 100%); border-top: 3px solid #018021; padding: 15px 10px; margin-top: 20px; margin-bottom: 200px; border-radius: 15px; max-width: 70%; margin-left: auto; margin-right: auto;">
+    <div style="max-width: 100%; margin: 0 auto;">
+        <p style="margin: 0 0 10px 0; font-size: 14px; text-align: center;">
+            <a href="{{ url_for('hak') }}" title="hak" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Hakkımızda</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('ks') }}" title="ks" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Kullanıcı Sözleşmesi</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('gı') }}" title="gı" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Gizlilik İlkeleri</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('il') }}" title="il" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">İletişim</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('lise') }}" title="lise" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Lise taban puanları</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('index') }}" title="il" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Lgs Puan Hesaplama</a>
+            
+        </p>
+        <p style="margin: 0; font-size: 12px; text-align: center; color: #bdc3c7;">&#169; 2024 Lgs puan hesapla.com</p>
+    </div>
+</footer>   
+</body>
+</html>
+
+

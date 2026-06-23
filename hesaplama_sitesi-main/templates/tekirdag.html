@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Adıyaman LGS Okulları</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.divTable {
+    display: table;
+    width: 60%;
+      
+    margin: 20px auto;
+    border-collapse: collapse;
+    
+    background: #fff;
+}
+
+.row {
+    display: table-row;
+}
+
+.row:first-child {
+    background: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell {
+    display: table-cell;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+.row:nth-child(even):not(:first-child) {
+    background: #f2f2f2;
+}
+
+.row:not(:first-child):hover {
+    background: #e6f2ff;
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+    .divTable { display: block; }
+    .row { display: block; margin-bottom: 15px; border: 1px solid #ccc; }
+    .row:first-child { display: none; }
+    .cell {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    .cell::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Adıyaman LGS Liseleri</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Okul ara...">
+    <select id="sort">
+        <option value="">Sırala</option>
+        <option value="puan">Taban Puanı (Yüksek → Düşük)</option>
+        <option value="yuzde">Yüzdelik Dilim (Düşük → Yüksek)</option>
+    </select>
+</div>
+
+
+
+    <!-- 🔽 TÜM ADIYAMAN OKULLARI -->
+<div class="divTable" id="table">
+    <div class="row">
+        <div class="cell">Okul Adı</div>
+        <div class="cell">Okul Türü</div>
+        <div class="cell">Öğretim Şekli</div>
+        <div class="cell">Taban Puanı<br>(2026)</div>
+        <div class="cell">Yüzdelik Dilim<br>(2026)</div>
+    </div>
+
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / SÜLEYMANPAŞA / Ebru Nayim Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">468.4586</div>
+        <div class="cell">1.78</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ÇORLU / Çorlu Borsa İstanbul Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">447.35</div>
+        <div class="cell">3.99</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ÇERKEZKÖY / Seval-Ahmet Çetin Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">439.7366</div>
+        <div class="cell">4.91</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / SÜLEYMANPAŞA / Tekirdağ Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">429.1201</div>
+        <div class="cell">6.33</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ÇORLU / Mehmet Akif Ersoy Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">396.6079</div>
+        <div class="cell">11.31</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ÇERKEZKÖY / Çerkezköy Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">392.5559</div>
+        <div class="cell">11.98</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / SÜLEYMANPAŞA / Namık Kemal Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">388.0934</div>
+        <div class="cell">12.74</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / KAPAKLI / Kapaklı Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">374.1629</div>
+        <div class="cell">15.22</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / SÜLEYMANPAŞA / Tekirdağ Belediyesi Mehmet Serez Sosyal Bilimler Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunmayan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">369.5451</div>
+        <div class="cell">16.08</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / SÜLEYMANPAŞA / Trakya Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">342.3035</div>
+        <div class="cell">21.51</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / SARAY / Mustafa Elmas Arıcı Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">331.3087</div>
+        <div class="cell">23.91</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ÇORLU / Şehit Metin Arslan Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">310.27</div>
+        <div class="cell">28.88</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / SÜLEYMANPAŞA / Tekirdağ Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">291.2352</div>
+        <div class="cell">33.9</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / MALKARA / Malkara Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">268.3339</div>
+        <div class="cell">42.1</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / SÜLEYMANPAŞA / Tekirdağ Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">253.4714</div>
+        <div class="cell">47.43</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / SÜLEYMANPAŞA / Tekirdağ Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">241.4799</div>
+        <div class="cell">51.73</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / SÜLEYMANPAŞA / Süleymanpaşa Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">236.1549</div>
+        <div class="cell">53.64</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / SÜLEYMANPAŞA / Süleymanpaşa Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">222.726</div>
+        <div class="cell">61.16</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ÇERKEZKÖY / Çerkezköy Halit Narin Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">218.3883</div>
+        <div class="cell">64</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ÇERKEZKÖY / Çerkezköy Halit Narin Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">203.9559</div>
+        <div class="cell">73.44</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ÇORLU / Çorlu Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">202.7738</div>
+        <div class="cell">74.21</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ÇORLU / Çorlu Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">200.9526</div>
+        <div class="cell">75.4</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ÇORLU / Ahi Evran Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">199.387</div>
+        <div class="cell">76.43</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ÇORLU / Ahi Evran Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">197.0035</div>
+        <div class="cell">77.99</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ÇORLU / Çorlu Kız Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız</div>
+        <div class="cell">194.6303</div>
+        <div class="cell">79.54</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ÇORLU / Şehit Metin Arslan Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">193.5516</div>
+        <div class="cell">80.25</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / KAPAKLI / Kapaklı Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">184.9888</div>
+        <div class="cell">84.66</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ÇERKEZKÖY / Enesler Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">184.6748</div>
+        <div class="cell">84.71</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / SÜLEYMANPAŞA / Uluslararası Şehit Münür Alkan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">184.2063</div>
+        <div class="cell">84.8</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / SARAY / Şehit Nihat Kara Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">181.717</div>
+        <div class="cell">85.25</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ÇERKEZKÖY / Çerkezköy Türk Tekstil Vakfı Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">180.8104</div>
+        <div class="cell">85.41</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ERGENE / Şehit Mehmet Zeki Erden Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">169.997</div>
+        <div class="cell">87.36</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ÇORLU / Ahi Evran Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">169.342</div>
+        <div class="cell">87.48</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ÇORLU / Ahi Evran Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">158.1461</div>
+        <div class="cell">89.5</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ÇORLU / Ahi Evran Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">148.4264</div>
+        <div class="cell">91.26</div>
+    </div>
+    <div class="row">
+        <div class="cell">TEKİRDAĞ / ÇERKEZKÖY / Veliköy Organize Sanayi Bölgesi Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">145.3607</div>
+        <div class="cell">91.81</div>
+    </div>
+</div>
+<script>
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const table = document.getElementById("table");
+
+/* Arama (aynı kalabilir) */
+search.addEventListener("input", () => {
+    const val = search.value.toLowerCase();
+    document.querySelectorAll("#table .row:not(:first-child)").forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(val) ? "" : "none";
+    });
+});
+
+/* ✅ DÜZELTİLMİŞ SIRALAMA */
+sort.addEventListener("change", () => {
+    const rows = Array.from(table.querySelectorAll(".row")).slice(1);
+
+    let index;
+    let direction;
+
+    if (sort.value === "puan") {
+        index = 4;        // Taban puanı sütunu
+        direction = -1;   // Büyükten küçüğe
+    } else if (sort.value === "yuzde") {
+        index = 5;        // Yüzdelik sütunu
+        direction = 1;    // Küçükten büyüğe
+    } else {
+        return;
+    }
+
+    rows.sort((a, b) => {
+        let A = a.children[index].innerText.trim();
+        let B = b.children[index].innerText.trim();
+
+        // "-" varsa en sona at
+        if (A === "-") return 1;
+        if (B === "-") return -1;
+
+        A = parseFloat(A.replace(",", "."));
+        B = parseFloat(B.replace(",", "."));
+
+        return (A - B) * direction;
+    });
+
+    rows.forEach(row => table.appendChild(row));
+});
+</script>
+
+</body>
+</html>

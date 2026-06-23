@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Adıyaman LGS Okulları</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.divTable {
+    display: table;
+    width: 60%;
+      
+    margin: 20px auto;
+    border-collapse: collapse;
+    
+    background: #fff;
+}
+
+.row {
+    display: table-row;
+}
+
+.row:first-child {
+    background: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell {
+    display: table-cell;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+.row:nth-child(even):not(:first-child) {
+    background: #f2f2f2;
+}
+
+.row:not(:first-child):hover {
+    background: #e6f2ff;
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+    .divTable { display: block; }
+    .row { display: block; margin-bottom: 15px; border: 1px solid #ccc; }
+    .row:first-child { display: none; }
+    .cell {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    .cell::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Adıyaman LGS Liseleri</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Okul ara...">
+    <select id="sort">
+        <option value="">Sırala</option>
+        <option value="puan">Taban Puanı (Yüksek → Düşük)</option>
+        <option value="yuzde">Yüzdelik Dilim (Düşük → Yüksek)</option>
+    </select>
+</div>
+
+
+
+    <!-- 🔽 TÜM ADIYAMAN OKULLARI -->
+<div class="divTable" id="table">
+    <div class="row">
+        <div class="cell">Okul Adı</div>
+        <div class="cell">Okul Türü</div>
+        <div class="cell">Öğretim Şekli</div>
+        <div class="cell">Taban Puanı<br>(2026)</div>
+        <div class="cell">Yüzdelik Dilim<br>(2026)</div>
+    </div>
+
+
+
+    <div class="row">
+        <div class="cell">OSMANİYE / MERKEZ / TOBB Osmaniye Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">471.7535</div>
+        <div class="cell">1.48</div>
+    </div>
+    <div class="row">
+        <div class="cell">OSMANİYE / MERKEZ / Devlet Bahçeli Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">458.7225</div>
+        <div class="cell">2.73</div>
+    </div>
+    <div class="row">
+        <div class="cell">OSMANİYE / KADİRLİ / Şehit Muhammet Mustafa Karabörk Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">443.3845</div>
+        <div class="cell">4.46</div>
+    </div>
+    <div class="row">
+        <div class="cell">OSMANİYE / MERKEZ / Hasan Aybaba Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">436.4072</div>
+        <div class="cell">5.34</div>
+    </div>
+    <div class="row">
+        <div class="cell">OSMANİYE / KADİRLİ / Gülten-Ali Ziyan Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">410.9584</div>
+        <div class="cell">8.98</div>
+    </div>
+    <div class="row">
+        <div class="cell">OSMANİYE / MERKEZ / Farabi Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">405.9629</div>
+        <div class="cell">9.77</div>
+    </div>
+    <div class="row">
+        <div class="cell">OSMANİYE / DÜZİÇİ / Düziçi Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">404.8205</div>
+        <div class="cell">9.95</div>
+    </div>
+    <div class="row">
+        <div class="cell">OSMANİYE / MERKEZ / Tosçelik Sosyal Bilimler Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunmayan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">376.144</div>
+        <div class="cell">14.86</div>
+    </div>
+    <div class="row">
+        <div class="cell">OSMANİYE / MERKEZ / Şehit Hayrettin Mennan Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">305.6496</div>
+        <div class="cell">30.1</div>
+    </div>
+    <div class="row">
+        <div class="cell">OSMANİYE / MERKEZ / Şehit Mehmet Karacatilki Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">295.7876</div>
+        <div class="cell">32.7</div>
+    </div>
+    <div class="row">
+        <div class="cell">OSMANİYE / MERKEZ / Osmaniye Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">251.6415</div>
+        <div class="cell">48.09</div>
+    </div>
+    <div class="row">
+        <div class="cell">OSMANİYE / KADİRLİ / Şehit Kaan Çalin Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">227.4994</div>
+        <div class="cell">58.03</div>
+    </div>
+    <div class="row">
+        <div class="cell">OSMANİYE / KADİRLİ / Şehit İsmail Akduman Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">201.0846</div>
+        <div class="cell">75.32</div>
+    </div>
+    <div class="row">
+        <div class="cell">OSMANİYE / KADİRLİ / Şehit Mehmet Acıbucu Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">179.9097</div>
+        <div class="cell">85.57</div>
+    </div>
+    <div class="row">
+        <div class="cell">OSMANİYE / DÜZİÇİ / Düziçi Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">174.2702</div>
+        <div class="cell">86.59</div>
+    </div>
+    <div class="row">
+        <div class="cell">OSMANİYE / MERKEZ / Mehmet Akif Ersoy Kız Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız</div>
+        <div class="cell">162.7236</div>
+        <div class="cell">88.68</div>
+    </div>
+    <div class="row">
+        <div class="cell">OSMANİYE / BAHÇE / Bahçe Şehit Furkan Aydın Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">162.2926</div>
+        <div class="cell">88.75</div>
+    </div>
+</div>
+
+<script>
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const table = document.getElementById("table");
+
+/* Arama (aynı kalabilir) */
+search.addEventListener("input", () => {
+    const val = search.value.toLowerCase();
+    document.querySelectorAll("#table .row:not(:first-child)").forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(val) ? "" : "none";
+    });
+});
+
+/* ✅ DÜZELTİLMİŞ SIRALAMA */
+sort.addEventListener("change", () => {
+    const rows = Array.from(table.querySelectorAll(".row")).slice(1);
+
+    let index;
+    let direction;
+
+    if (sort.value === "puan") {
+        index = 4;        // Taban puanı sütunu
+        direction = -1;   // Büyükten küçüğe
+    } else if (sort.value === "yuzde") {
+        index = 5;        // Yüzdelik sütunu
+        direction = 1;    // Küçükten büyüğe
+    } else {
+        return;
+    }
+
+    rows.sort((a, b) => {
+        let A = a.children[index].innerText.trim();
+        let B = b.children[index].innerText.trim();
+
+        // "-" varsa en sona at
+        if (A === "-") return 1;
+        if (B === "-") return -1;
+
+        A = parseFloat(A.replace(",", "."));
+        B = parseFloat(B.replace(",", "."));
+
+        return (A - B) * direction;
+    });
+
+    rows.forEach(row => table.appendChild(row));
+});
+</script>
+
+</body>
+</html>

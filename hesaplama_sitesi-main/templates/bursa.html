@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Adıyaman LGS Okulları</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.divTable {
+    display: table;
+    width: 60%;
+      
+    margin: 20px auto;
+    border-collapse: collapse;
+    
+    background: #fff;
+}
+
+.row {
+    display: table-row;
+}
+
+.row:first-child {
+    background: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell {
+    display: table-cell;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+.row:nth-child(even):not(:first-child) {
+    background: #f2f2f2;
+}
+
+.row:not(:first-child):hover {
+    background: #e6f2ff;
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+    .divTable { display: block; }
+    .row { display: block; margin-bottom: 15px; border: 1px solid #ccc; }
+    .row:first-child { display: none; }
+    .cell {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    .cell::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Adıyaman LGS Liseleri</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Okul ara...">
+    <select id="sort">
+        <option value="">Sırala</option>
+        <option value="puan">Taban Puanı (Yüksek → Düşük)</option>
+        <option value="yuzde">Yüzdelik Dilim (Düşük → Yüksek)</option>
+    </select>
+</div>
+
+<div class="divTable" id="table">
+    <div class="row">
+        <div class="cell">Okul Adı</div>
+        <div class="cell">Okul Türü</div>
+        <div class="cell">Öğretim Şekli</div>
+        <div class="cell">Taban Puanı<br>(2026)</div>
+        <div class="cell">Yüzdelik Dilim<br>(2026)</div>
+    </div>
+
+    <!-- 🔽 TÜM ADIYAMAN OKULLARI -->
+
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / Tofaş Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">489.3815</div>
+        <div class="cell">0.3</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / Nilüfer Borsa İstanbul Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">483.2808</div>
+        <div class="cell">0.63</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Bursa Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">473.2768</div>
+        <div class="cell">1.39</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Mümin Canbaz Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">470.2058</div>
+        <div class="cell">1.63</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / Ahmet Erdem Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">459.8095</div>
+        <div class="cell">2.61</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Şükrü Şankaya Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">454.626</div>
+        <div class="cell">3.16</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / İNEGÖL / İnegöl Mediha-Hayri Çelik Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">448.5416</div>
+        <div class="cell">3.86</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / YILDIRIM / Yıldırım Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">447.5715</div>
+        <div class="cell">3.97</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Osmangazi Gazi Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">446.8371</div>
+        <div class="cell">4.05</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Bursa Erkek Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">438.9979</div>
+        <div class="cell">5</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / Özlüce Şehit Aykut Yurtsever Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">437.1103</div>
+        <div class="cell">5.25</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / YILDIRIM / Ulubatlı Hasan Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">433.3908</div>
+        <div class="cell">5.74</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / MUDANYA / Turhan Tayan Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">427.8041</div>
+        <div class="cell">6.51</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / Nilüfer Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">426.0436</div>
+        <div class="cell">6.76</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / KARACABEY / Karacabey Ulviye Matlı Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">424.8191</div>
+        <div class="cell">6.93</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / Otomotiv Endüstrisi İhracatçıları Birliği Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">424.1232</div>
+        <div class="cell">7.03</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / GEMLİK / Gemlik Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">421.5701</div>
+        <div class="cell">7.38</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / YILDIRIM / Bursa İpekçilik Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">415.4845</div>
+        <div class="cell">8.28</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / MUSTAFAKEMALPAŞA / İbrahim Önal Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">412.1431</div>
+        <div class="cell">8.8</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / Otomotiv Endüstrisi İhracatçıları Birliği Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">411.065</div>
+        <div class="cell">8.96</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Bursa Kız Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">410.7073</div>
+        <div class="cell">9.02</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / YILDIRIM / 6 Nisan Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">409.2037</div>
+        <div class="cell">9.25</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / Otomotiv Endüstrisi İhracatçıları Birliği Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">405.5204</div>
+        <div class="cell">9.84</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / YILDIRIM / Bursa Ahmet Vefik Paşa Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">404.7951</div>
+        <div class="cell">9.96</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / Nilüfer Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">404.6851</div>
+        <div class="cell">9.97</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / ORHANGAZİ / Orhangazi Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">402.8146</div>
+        <div class="cell">10.28</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / İNEGÖL / Zeki Konukoğlu Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">402.346</div>
+        <div class="cell">10.36</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / Otomotiv Endüstrisi İhracatçıları Birliği Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">400.8195</div>
+        <div class="cell">10.62</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / BTSO Hüseyin Sungur Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">397.2816</div>
+        <div class="cell">11.19</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / BTSO Ali Osman Sönmez Sosyal Bilimler Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunmayan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">394.5806</div>
+        <div class="cell">11.64</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Uluslararası Murat Hüdavendigar Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">393.6632</div>
+        <div class="cell">11.8</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / BTSO Ali Osman Sönmez Sosyal Bilimler Lisesi</div>
+        <div class="cell">Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">393.4884</div>
+        <div class="cell">11.82</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / Otomotiv Endüstrisi İhracatçıları Birliği Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">393.4426</div>
+        <div class="cell">11.83</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / GÜRSU / Yıldız Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">387.6466</div>
+        <div class="cell">12.81</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Uluslararası Murat Hüdavendigar Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">386.6595</div>
+        <div class="cell">12.99</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / YILDIRIM / Bursa Merkez Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">385.6151</div>
+        <div class="cell">13.17</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / Ali Kuşçu Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">385.4218</div>
+        <div class="cell">13.2</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / İNEGÖL / Şehit Fevzi Başaran Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">383.1414</div>
+        <div class="cell">13.61</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / Otomotiv Endüstrisi İhracatçıları Birliği Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">382.7456</div>
+        <div class="cell">13.68</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / M. Kemal Coşkunöz Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">377.9048</div>
+        <div class="cell">14.54</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / GEMLİK / Gemport Gemlik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">372.7605</div>
+        <div class="cell">15.48</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Hürriyet Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">372.4353</div>
+        <div class="cell">15.54</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Nizam Karasu Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">371.1176</div>
+        <div class="cell">15.79</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / İNEGÖL / Halil İnalcık Sosyal Bilimler Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunmayan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">361.4048</div>
+        <div class="cell">17.63</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Ali Osman Sönmez Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">358.9027</div>
+        <div class="cell">18.12</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / MUSTAFAKEMALPAŞA / Sedat Karan Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">353.767</div>
+        <div class="cell">19.15</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / KARACABEY / Karacabey Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">351.2405</div>
+        <div class="cell">19.66</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Mihraplı Abdulkadir Can Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">351.1134</div>
+        <div class="cell">19.69</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / M. Kemal Coşkunöz Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">351.1063</div>
+        <div class="cell">19.69</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / İZNİK / İznik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">343.4316</div>
+        <div class="cell">21.27</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Türk Eğitim Vakfı Hayri Tokaman Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">343.4165</div>
+        <div class="cell">21.28</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Hürriyet Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">342.4797</div>
+        <div class="cell">21.48</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / KESTEL / Uludağ Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">341.3994</div>
+        <div class="cell">21.7</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Ali Osman Sönmez Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">333.0586</div>
+        <div class="cell">23.52</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Ali Osman Sönmez Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">329.1927</div>
+        <div class="cell">24.38</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Bursa Türkiye Odalar ve Borsalar Birliği Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">326.3204</div>
+        <div class="cell">25.04</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / YILDIRIM / Yeşil Devlet Hatun Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">320.2104</div>
+        <div class="cell">26.47</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Öztimurlar Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">318.1787</div>
+        <div class="cell">26.96</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / Atatürk Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">317.1564</div>
+        <div class="cell">27.21</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Tophane Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">316.3472</div>
+        <div class="cell">27.4</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / YENİŞEHİR / Yenişehir Yusuf Ateş Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">307.7849</div>
+        <div class="cell">29.53</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Demirtaşpaşa Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">305.4998</div>
+        <div class="cell">30.14</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Tophane Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">291.2956</div>
+        <div class="cell">33.88</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Tophane Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">275.9279</div>
+        <div class="cell">39.37</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Cavit Çağlar Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">275.1279</div>
+        <div class="cell">39.66</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / Havva Aslanoba Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">274.7985</div>
+        <div class="cell">39.78</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / Özlüce Rasim Özdenören Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">267.6338</div>
+        <div class="cell">42.35</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Şehit Ömer Halisdemir Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">263.0476</div>
+        <div class="cell">43.99</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / YILDIRIM / Mimar Sinan Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">261.7396</div>
+        <div class="cell">44.46</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / Havva Aslanoba Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">261.028</div>
+        <div class="cell">44.72</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Şehit Hakan Ünver Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">256.0918</div>
+        <div class="cell">46.49</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / KARACABEY / Karacabey Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">255.304</div>
+        <div class="cell">46.77</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / GÜRSU / Ticaret ve Sanayi Odası Gürsu Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">254.1077</div>
+        <div class="cell">47.2</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Şehit Erol Olçok Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">249.9659</div>
+        <div class="cell">48.69</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / BTSO Hayri Terzioğlu Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">249.0484</div>
+        <div class="cell">49.02</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / NİLÜFER / Hüseyin Özdilek Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">246.0562</div>
+        <div class="cell">50.09</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Şehit Ömer Halisdemir Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">243.5653</div>
+        <div class="cell">50.98</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / YENİŞEHİR / Yenişehir Şişecam Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">236.7234</div>
+        <div class="cell">53.44</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Hamidiye Tarım Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">235.9935</div>
+        <div class="cell">53.7</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / MUSTAFAKEMALPAŞA / Mustafakemalpaşa Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">235.9548</div>
+        <div class="cell">53.71</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / GEMLİK / Gemlik Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">230.1088</div>
+        <div class="cell">56.33</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / YILDIRIM / Yıldırım Beyazıt Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">229.4366</div>
+        <div class="cell">56.77</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Muradiye Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">226.9668</div>
+        <div class="cell">58.38</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / GEMLİK / Gemlik Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">226.3652</div>
+        <div class="cell">58.78</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Muradiye Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">221.384</div>
+        <div class="cell">62.04</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / KESTEL / Şehit Emre Karaaslan Kız Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız</div>
+        <div class="cell">217.247</div>
+        <div class="cell">64.74</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / KARACABEY / Karacabey Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">217.1237</div>
+        <div class="cell">64.82</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / ORHANGAZİ / Orhangazi Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">216.3965</div>
+        <div class="cell">65.3</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / İNEGÖL / Hacı Sevim Yıldız-1 Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">211.7101</div>
+        <div class="cell">68.37</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / YILDIRIM / Mimar Sinan Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">211.0233</div>
+        <div class="cell">68.82</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Hamidiye Tarım Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">208.0546</div>
+        <div class="cell">70.76</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Hamidiye Tarım Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">207.8582</div>
+        <div class="cell">70.89</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / OSMANGAZİ / Necatibey Kız Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız</div>
+        <div class="cell">194.0952</div>
+        <div class="cell">79.89</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / YILDIRIM / Faik Çelik Kız Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız</div>
+        <div class="cell">189.5944</div>
+        <div class="cell">82.93</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / KARACABEY / Karacabey Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">186.1757</div>
+        <div class="cell">84.44</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / İZNİK / İznik Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">186.1318</div>
+        <div class="cell">84.45</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / ORHANGAZİ / Süleymanşah Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">182.4214</div>
+        <div class="cell">85.12</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / MUDANYA / Mudanya Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">176.6649</div>
+        <div class="cell">86.16</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / İNEGÖL / Hacı Sevim Yıldız-4 Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">170.492</div>
+        <div class="cell">87.27</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / İNEGÖL / Hacı Sevim Yıldız-2 Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">170.3675</div>
+        <div class="cell">87.29</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / MUSTAFAKEMALPAŞA / Mustafakemalpaşa Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">167.8224</div>
+        <div class="cell">87.75</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / MUSTAFAKEMALPAŞA / Mustafakemalpaşa Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">162.7153</div>
+        <div class="cell">88.68</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / İNEGÖL / Hacı Sevim Yıldız-4 Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">160.0456</div>
+        <div class="cell">89.16</div>
+    </div>
+    <div class="row">
+        <div class="cell">BURSA / İNEGÖL / Hacı Sevim Yıldız Mobilya ve İç Mekan Tasarımı Teknolojisi Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">158.2987</div>
+        <div class="cell">89.47</div>
+    </div>
+</div>
+   
+
+
+<script>
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const table = document.getElementById("table");
+
+/* Arama (aynı kalabilir) */
+search.addEventListener("input", () => {
+    const val = search.value.toLowerCase();
+    document.querySelectorAll("#table .row:not(:first-child)").forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(val) ? "" : "none";
+    });
+});
+
+/* ✅ DÜZELTİLMİŞ SIRALAMA */
+sort.addEventListener("change", () => {
+    const rows = Array.from(table.querySelectorAll(".row")).slice(1);
+
+    let index;
+    let direction;
+
+    if (sort.value === "puan") {
+        index = 4;        // Taban puanı sütunu
+        direction = -1;   // Büyükten küçüğe
+    } else if (sort.value === "yuzde") {
+        index = 5;        // Yüzdelik sütunu
+        direction = 1;    // Küçükten büyüğe
+    } else {
+        return;
+    }
+
+    rows.sort((a, b) => {
+        let A = a.children[index].innerText.trim();
+        let B = b.children[index].innerText.trim();
+
+        // "-" varsa en sona at
+        if (A === "-") return 1;
+        if (B === "-") return -1;
+
+        A = parseFloat(A.replace(",", "."));
+        B = parseFloat(B.replace(",", "."));
+
+        return (A - B) * direction;
+    });
+
+    rows.forEach(row => table.appendChild(row));
+});
+</script>
+
+</body>
+</html>
+

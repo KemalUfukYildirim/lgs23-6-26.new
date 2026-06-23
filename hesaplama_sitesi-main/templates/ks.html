@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-control" content="public">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kullanıcı Sözleşmesi - LGS Puan Hesaplama</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        /* Bu stil bloğu, footer'ı sayfanın altına sabitlemek için eklenmiştir */
+        body {
+            display: flex; /* Body'yi bir flex konteyner yapar */
+            flex-direction: column; /* İçerikleri dikey olarak sıralar */
+            min-height: 100vh; /* Body'nin minimum yüksekliğini ekran yüksekliği kadar yapar */
+            margin: 0; /* Varsayılan marjinleri kaldırır */
+            padding: 0; /* Varsayılan paddingleri kaldırır */
+        }
+
+        .main-content-wrapper {
+            flex-grow: 1; /* Bu div'in mümkün olan tüm boş alanı kaplamasını sağlar, böylece footer aşağı itilir */
+            padding: 20px; /* İçeriğe biraz boşluk ekler */
+            max-width: 800px; /* İçeriğin maksimum genişliğini sınırlar */
+            margin: 0 auto; /* İçeriği yatayda ortalar */
+            box-sizing: border-box; /* Padding'in genişliğe dahil edilmesini sağlar */
+            background-color: #f9f1f1; 
+    
+    /* İçeriğin kenarlardan sıkışmaması için verilen iç boşluk (senin bahsettiğin padding) */
+    padding: 40px 30px; 
+    
+    /* Kartın köşelerini yumuşatmak için */
+    border-radius: 12px; 
+    
+    /* İşte o "arkada" hissini veren, gölgeyi oluşturan asıl büyü burada: */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    
+    /* Kartın sayfada çok yayılmaması için sınır */
+    max-width: 850px;
+    margin: 40px auto; /* Üstten alttan boşluk bırakıp yatayda ortalar */
+        }
+
+        footer {
+            /* Footer'ın kendi stilleri zaten vardı, ek olarak */
+            width: 100%; /* Footer'ın tam genişliği kaplamasını sağlar */
+            box-sizing: border-box; /* Padding'in genişliğe dahil edilmesini sağlar */
+        }
+
+        /* Başlığın body içine taşınması nedeniyle ek stil ayarlaması */
+        #ks-title {
+            text-align: center;
+            color: #fd4e19;
+            font-size: 2.2em;
+            margin-bottom: 20px; /* Başlık ile paragraf arasına boşluk */
+            letter-spacing: 1px;
+            margin-top: 20px; /* Sayfanın üstünden boşluk */
+        }
+
+        /* İçerik paragrafları için genel stil */
+        .main-content-wrapper p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #555;
+            text-align: left;
+            
+        }
+
+        /* Alt başlıklar için stil */
+        .main-content-wrapper h3 {
+            color: #0054d3;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        /* Footer bağlantılarının daha düzgün görünmesi için */
+        footer p {
+            margin: 5px 0; /* Footer içindeki paragraflar arasına boşluk */
+        }
+        footer a {
+            color: white; /* Bağlantı rengini beyaz yapar */
+            text-decoration: none; /* Alt çizgiyi kaldırır */
+            margin: 0 10px; /* Bağlantılar arasına yatay boşluk */
+            display: inline-block; /* Bağlantıların yan yana durmasını sağlar */
+        }
+        footer a:hover {
+            text-decoration: underline; /* Üzerine gelince alt çizgi ekler */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Başlığı <body> içine taşıdık -->
+    
+
+    <!-- Sayfanın ana içeriği için bir sarmalayıcı div ekledik -->
+    <div class="main-content-wrapper">
+        <h2 id="ks-title">Kullanıcı Sözleşmesi</h2>
+        <p>
+            Bu web sitesini kullanarak veya herhangi bir hizmetinden faydalanarak, aşağıda belirtilen Kullanıcı Sözleşmesi şartlarını okumuş, anlamış ve kabul etmiş sayılırsınız. Bu sözleşme, LGS Puan Hesaplama web sitesi ile siz kullanıcılar arasındaki yasal ilişkiyi düzenlemektedir.
+        </p>
+
+        <h3>1. İçerik ve Fikri Mülkiyet Hakları</h3>
+        <p>
+            Bu sitede yer alan tüm içerikler (yazılar, hesaplama araçları, formüller, görseller, tasarım, yazılım altyapısı ve diğer materyaller) LGS Puan Hesaplama web sitesi sahibine aittir. Bu içeriklerin izinsiz olarak kopyalanması, çoğaltılması, başka sitelerde yayınlanması, kaynak gösterilmeden paylaşılması veya ticari bir amaçla kullanılması yasaktır. Aksi durumlarda, 5846 sayılı Fikir ve Sanat Eserleri Kanunu başta olmak üzere ilgili mevzuat kapsamında yasal işlem başlatma hakkımız saklıdır.
+        </p>
+
+        <h3>2. Hesaplama Aracının Kullanımı ve Sorumluluk Reddi</h3>
+        <p>
+            Site üzerinde sunulan LGS puan hesaplama aracı ve diğer tüm bilgiler yalnızca tahmini hesaplama amaçlıdır. Burada verilen sonuçlar resmi veriler değildir ve Milli Eğitim Bakanlığı (MEB) tarafından açıklanacak gerçek sınav sonuçlarıyla birebir örtüşmeyebilir. Kullanıcılar, bu hesaplamaları kendi sorumluluklarında kullanır ve bu bilgilere dayanarak verecekleri hiçbir karardan site sahibi sorumlu tutulamaz. Hesaplama aracının doğruluğu ve güncelliği konusunda azami çaba gösterilmekle birlikte, herhangi bir hata veya eksiklikten dolayı sorumluluk kabul edilmez.
+        </p>
+
+        <h3>3. Site Değişiklikleri ve Güncellemeler</h3>
+        <p>
+            LGS Puan Hesaplama web sitesi, dilediği zaman ve önceden bildirimde bulunmaksızın içeriklerde değişiklik yapma, araçları güncelleme, yeni özellikler ekleme veya mevcut özellikleri kaldırma hakkını saklı tutar. Yapılan değişiklikler, sitede yayınlandığı an itibarıyla yürürlüğe girer. Kullanıcılar, güncel sözleşme şartlarını takip etmekle yükümlüdür.
+        </p>
+
+        <h3>4. Kullanıcı Sorumlulukları ve Güvenlik</h3>
+        <p>
+            Site içerisinde kullanılan tüm içeriklerin güvenliğini sağlamak için gerekli teknik ve idari tedbirler alınmaktadır. Ancak, internet ortamındaki genel riskler ve güvenlik açıkları nedeniyle kullanıcıların dikkatli davranması önerilir. Her kullanıcı, site üzerindeki etkileşimlerinden, sağladığı verilerden ve bu verilerin kullanımından doğabilecek sonuçlardan bizzat kendisi sorumludur. Site, kullanıcıların sistemlerine gelebilecek zararlardan sorumlu tutulamaz.
+        </p>
+
+        <h3>5. Harici Bağlantılar ve Embed Kodları</h3>
+        <p>
+            Bu sitedeki hesaplama araçlarının veya diğer içeriklerin başka bir internet sitesine eklenmesi (iframe veya benzeri yollarla) yalnızca tarafımızca izin verilen özel HTML embed kodları ile mümkündür. Bu embed kodları üzerinde dilediğimiz zaman değişiklik yapabiliriz. Embed kodlarını kullanan tüm site sahipleri, bu değişiklikleri takip etmek ve kendi sitelerinde güncellemeleri yapmakla yükümlüdür. İzinsiz embed kullanımı veya manipülasyonu yasaktır.
+        </p>
+
+        <h3>6. Yürürlük ve Kabul</h3>
+        <p>
+            Bu Kullanıcı Sözleşmesi, web sitesine ilk erişiminizle birlikte yürürlüğe girer. Siteyi kullanmaya devam etmeniz, bu sözleşme şartlarını tamamen kabul ettiğiniz anlamına gelir. Sözleşme şartlarını kabul etmiyorsanız, lütfen web sitemizi kullanmayınız.
+        </p>
+    </div>
+
+<footer style="background: linear-gradient(135deg, #018021 0%, #018021 100%); border-top: 3px solid #018021; padding: 15px 10px; margin-top: 20px; margin-bottom: 200px; border-radius: 15px; max-width: 70%; margin-left: auto; margin-right: auto;">
+    <div style="max-width: 100%; margin: 0 auto;">
+        <p style="margin: 0 0 10px 0; font-size: 14px; text-align: center;">
+            <a href="{{ url_for('hak') }}" title="hak" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Hakkımızda</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('ks') }}" title="ks" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Kullanıcı Sözleşmesi</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('gı') }}" title="gı" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Gizlilik İlkeleri</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('il') }}" title="il" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">İletişim</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('lise') }}" title="lise" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Lise taban puanları</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('index') }}" title="il" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Lgs Puan Hesaplama</a>
+            
+        </p>
+        <p style="margin: 0; font-size: 12px; text-align: center; color: #bdc3c7;">&#169; 2024 Lgs puan hesapla.com</p>
+    </div>
+</footer>
+
+</body>
+</html>

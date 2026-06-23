@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Adıyaman LGS Okulları</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.divTable {
+    display: table;
+    width: 60%;
+      
+    margin: 20px auto;
+    border-collapse: collapse;
+    
+    background: #fff;
+}
+
+.row {
+    display: table-row;
+}
+
+.row:first-child {
+    background: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell {
+    display: table-cell;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+.row:nth-child(even):not(:first-child) {
+    background: #f2f2f2;
+}
+
+.row:not(:first-child):hover {
+    background: #e6f2ff;
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+    .divTable { display: block; }
+    .row { display: block; margin-bottom: 15px; border: 1px solid #ccc; }
+    .row:first-child { display: none; }
+    .cell {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    .cell::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Adıyaman LGS Liseleri</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Okul ara...">
+    <select id="sort">
+        <option value="">Sırala</option>
+        <option value="puan">Taban Puanı (Yüksek → Düşük)</option>
+        <option value="yuzde">Yüzdelik Dilim (Düşük → Yüksek)</option>
+    </select>
+</div>
+
+
+
+    <!-- 🔽 TÜM ADIYAMAN OKULLARI -->
+<div class="divTable" id="table">
+    <div class="row">
+        <div class="cell">Okul Adı</div>
+        <div class="cell">Okul Türü</div>
+        <div class="cell">Öğretim Şekli</div>
+        <div class="cell">Taban Puanı<br>(2026)</div>
+        <div class="cell">Yüzdelik Dilim<br>(2026)</div>
+    </div>
+
+
+    <div class="row">
+        <div class="cell">TRABZON / ORTAHİSAR / Trabzon Merkez Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">476.7869</div>
+        <div class="cell">1.09</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / YOMRA / Trabzon Yomra Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">468.1707</div>
+        <div class="cell">1.79</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / AKÇAABAT / Akçaabat Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">454.0519</div>
+        <div class="cell">3.22</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / ORTAHİSAR / Mahmut Celaleddin Ökten Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">450.7349</div>
+        <div class="cell">3.6</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / ORTAHİSAR / Kanuni Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">438.9489</div>
+        <div class="cell">5.01</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / ORTAHİSAR / Tevfik Serdar Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">417.835</div>
+        <div class="cell">7.93</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / ORTAHİSAR / Dursun Ali Kurt Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">409.2395</div>
+        <div class="cell">9.25</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / OF / Of Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">406.2992</div>
+        <div class="cell">9.71</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / BEŞİKDÜZÜ / Beşikdüzü Borsa İstanbul Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">404.5527</div>
+        <div class="cell">10</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / VAKFIKEBİR / Vakfıkebir Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">397.5946</div>
+        <div class="cell">11.14</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / AKÇAABAT / Akçaabat Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">393.2297</div>
+        <div class="cell">11.87</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / ORTAHİSAR / Trabzon Sosyal Bilimler Lisesi</div>
+        <div class="cell">Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">384.0048</div>
+        <div class="cell">13.45</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / ORTAHİSAR / Trabzon Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">372.6382</div>
+        <div class="cell">15.5</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / SÜRMENE / Sürmene Hasan Tahsin Kırali Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">352.4219</div>
+        <div class="cell">19.42</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / ORTAHİSAR / Trabzon Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">336.6645</div>
+        <div class="cell">22.73</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / AKÇAABAT / Akçaabat Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">335.4116</div>
+        <div class="cell">23</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / YOMRA / Hacı Hakkı Çalık Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">325.9991</div>
+        <div class="cell">25.12</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / ARAKLI / Araklı Mehmet Akif Ersoy Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">317.1515</div>
+        <div class="cell">27.21</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / AKÇAABAT / Şehit Samet Uslu Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">311.3954</div>
+        <div class="cell">28.6</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / ARSİN / Mehmet Rüştü Aşıkkutlu Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">297.448</div>
+        <div class="cell">32.26</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / VAKFIKEBİR / Vakfıkebir Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">284.3377</div>
+        <div class="cell">36.36</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / OF / Of Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">264.4111</div>
+        <div class="cell">43.5</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / ORTAHİSAR / Trabzon Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">245.9278</div>
+        <div class="cell">50.13</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / ORTAHİSAR / Prof. Dr. Necmettin Erbakan Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">237.6045</div>
+        <div class="cell">53.12</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / MAÇKA / Maçka Şehit Eren Bülbül Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">235.6737</div>
+        <div class="cell">53.81</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / BEŞİKDÜZÜ / Ahmet Gün Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">228.2726</div>
+        <div class="cell">57.53</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / ORTAHİSAR / Borsa İstanbul Kız Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız</div>
+        <div class="cell">219.4436</div>
+        <div class="cell">63.31</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / OF / Of Hacı Mehmet Bahattin Ulusoy Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">218.5445</div>
+        <div class="cell">63.89</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / AKÇAABAT / Akçaabat Atatürk Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">218.5201</div>
+        <div class="cell">63.91</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / VAKFIKEBİR / Vakfıkebir Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">191.7045</div>
+        <div class="cell">81.46</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / AKÇAABAT / Akçaabat Atatürk Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">191.4182</div>
+        <div class="cell">81.64</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / ARAKLI / Saffet Çebi Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">181.2714</div>
+        <div class="cell">85.33</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / AKÇAABAT / Akçaabat Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">161.4526</div>
+        <div class="cell">88.9</div>
+    </div>
+    <div class="row">
+        <div class="cell">TRABZON / VAKFIKEBİR / Vakfıkebir Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">156.437</div>
+        <div class="cell">89.81</div>
+    </div>
+</div>
+<script>
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const table = document.getElementById("table");
+
+/* Arama (aynı kalabilir) */
+search.addEventListener("input", () => {
+    const val = search.value.toLowerCase();
+    document.querySelectorAll("#table .row:not(:first-child)").forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(val) ? "" : "none";
+    });
+});
+
+/* ✅ DÜZELTİLMİŞ SIRALAMA */
+sort.addEventListener("change", () => {
+    const rows = Array.from(table.querySelectorAll(".row")).slice(1);
+
+    let index;
+    let direction;
+
+    if (sort.value === "puan") {
+        index = 4;        // Taban puanı sütunu
+        direction = -1;   // Büyükten küçüğe
+    } else if (sort.value === "yuzde") {
+        index = 5;        // Yüzdelik sütunu
+        direction = 1;    // Küçükten büyüğe
+    } else {
+        return;
+    }
+
+    rows.sort((a, b) => {
+        let A = a.children[index].innerText.trim();
+        let B = b.children[index].innerText.trim();
+
+        // "-" varsa en sona at
+        if (A === "-") return 1;
+        if (B === "-") return -1;
+
+        A = parseFloat(A.replace(",", "."));
+        B = parseFloat(B.replace(",", "."));
+
+        return (A - B) * direction;
+    });
+
+    rows.forEach(row => table.appendChild(row));
+});
+</script>
+
+</body>
+</html>

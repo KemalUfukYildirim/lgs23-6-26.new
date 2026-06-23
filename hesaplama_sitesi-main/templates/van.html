@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Adıyaman LGS Okulları</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.divTable {
+    display: table;
+    width: 60%;
+      
+    margin: 20px auto;
+    border-collapse: collapse;
+    
+    background: #fff;
+}
+
+.row {
+    display: table-row;
+}
+
+.row:first-child {
+    background: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell {
+    display: table-cell;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+.row:nth-child(even):not(:first-child) {
+    background: #f2f2f2;
+}
+
+.row:not(:first-child):hover {
+    background: #e6f2ff;
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+    .divTable { display: block; }
+    .row { display: block; margin-bottom: 15px; border: 1px solid #ccc; }
+    .row:first-child { display: none; }
+    .cell {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    .cell::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Adıyaman LGS Liseleri</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Okul ara...">
+    <select id="sort">
+        <option value="">Sırala</option>
+        <option value="puan">Taban Puanı (Yüksek → Düşük)</option>
+        <option value="yuzde">Yüzdelik Dilim (Düşük → Yüksek)</option>
+    </select>
+</div>
+
+
+
+    <!-- 🔽 TÜM ADIYAMAN OKULLARI -->
+<div class="divTable" id="table">
+    <div class="row">
+        <div class="cell">Okul Adı</div>
+        <div class="cell">Okul Türü</div>
+        <div class="cell">Öğretim Şekli</div>
+        <div class="cell">Taban Puanı<br>(2026)</div>
+        <div class="cell">Yüzdelik Dilim<br>(2026)</div>
+    </div>
+
+
+    <div class="row">
+        <div class="cell">VAN / EDREMİT / Van Türk Telekom Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">460.9111</div>
+        <div class="cell">2.51</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / İPEKYOLU / İpekyolu Borsa İstanbul Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">441.6136</div>
+        <div class="cell">4.67</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / TUŞBA / Tuşba Türkiye Odalar ve Borsalar Birliği Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">422.9046</div>
+        <div class="cell">7.2</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / İPEKYOLU / Niyazi Türkmenoğlu Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">416.7526</div>
+        <div class="cell">8.09</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / ERCİŞ / Erciş Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">402.1752</div>
+        <div class="cell">10.39</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / İPEKYOLU / Kazım Karabekir Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">400.2343</div>
+        <div class="cell">10.71</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / EDREMİT / Türkiye Yardımsevenler Derneği Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">387.0105</div>
+        <div class="cell">12.92</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / İPEKYOLU / Van Atatürk Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">379.4619</div>
+        <div class="cell">14.25</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / TUŞBA / Abdurrahman Gazi Borsa İstanbul Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">367.1963</div>
+        <div class="cell">16.52</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / MURADİYE / Muradiye Alpaslan Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">366.5895</div>
+        <div class="cell">16.63</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / ERCİŞ / Sevim Kürüm Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">357.915</div>
+        <div class="cell">18.32</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / İPEKYOLU / Van Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">354.0274</div>
+        <div class="cell">19.09</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / ERCİŞ / Erciş Sosyal Bilimler Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunmayan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">349.0926</div>
+        <div class="cell">20.09</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / EDREMİT / Van-Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">332.7141</div>
+        <div class="cell">23.6</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / İPEKYOLU / Van Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">325.2523</div>
+        <div class="cell">25.29</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / İPEKYOLU / İskele Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">316.0501</div>
+        <div class="cell">27.47</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / İPEKYOLU / Mehmet Erdemoğlu Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">302.1645</div>
+        <div class="cell">31.01</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / İPEKYOLU / Mehmet Erdemoğlu Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">277.0631</div>
+        <div class="cell">38.97</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / EDREMİT / Edremit Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">272.7027</div>
+        <div class="cell">40.53</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / ERCİŞ / Şehit Polis Halil Hamuryen Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">268.7523</div>
+        <div class="cell">41.95</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / ERCİŞ / Tevfik İleri Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">256.3712</div>
+        <div class="cell">46.39</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / İPEKYOLU / Mehmet Erdemoğlu Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">253.9069</div>
+        <div class="cell">47.27</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / EDREMİT / Evliya Çelebi Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">247.0166</div>
+        <div class="cell">49.74</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / TUŞBA / Hüseyin Çelik Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">246.5652</div>
+        <div class="cell">49.91</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / ERCİŞ / Erciş Kız Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız</div>
+        <div class="cell">243.6589</div>
+        <div class="cell">50.95</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / EDREMİT / Evliya Çelebi Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">233.6412</div>
+        <div class="cell">54.55</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / EDREMİT / Mizancı Murat Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">231.0407</div>
+        <div class="cell">55.86</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / ÇALDIRAN / Çaldıran Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">190.0123</div>
+        <div class="cell">82.63</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / TUŞBA / Kalecik Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">183.0376</div>
+        <div class="cell">85.01</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / ÖZALP / Özalp Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">179.382</div>
+        <div class="cell">85.67</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / GÜRPINAR / Şehit Haluk Varlı Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">171.056</div>
+        <div class="cell">87.17</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / MURADİYE / Muradiye Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">161.2752</div>
+        <div class="cell">88.94</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / TUŞBA / Tuşba Şehit Ferhat Arslan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">158.7056</div>
+        <div class="cell">89.4</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / GEVAŞ / Gevaş Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">155.764</div>
+        <div class="cell">89.93</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / BAŞKALE / Başkale Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">142.4904</div>
+        <div class="cell">92.33</div>
+    </div>
+    <div class="row">
+        <div class="cell">VAN / TUŞBA / Tuşba Tarım Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">138.359</div>
+        <div class="cell">93.07</div>
+    </div>
+</div>
+
+<script>
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const table = document.getElementById("table");
+
+/* Arama (aynı kalabilir) */
+search.addEventListener("input", () => {
+    const val = search.value.toLowerCase();
+    document.querySelectorAll("#table .row:not(:first-child)").forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(val) ? "" : "none";
+    });
+});
+
+/* ✅ DÜZELTİLMİŞ SIRALAMA */
+sort.addEventListener("change", () => {
+    const rows = Array.from(table.querySelectorAll(".row")).slice(1);
+
+    let index;
+    let direction;
+
+    if (sort.value === "puan") {
+        index = 4;        // Taban puanı sütunu
+        direction = -1;   // Büyükten küçüğe
+    } else if (sort.value === "yuzde") {
+        index = 5;        // Yüzdelik sütunu
+        direction = 1;    // Küçükten büyüğe
+    } else {
+        return;
+    }
+
+    rows.sort((a, b) => {
+        let A = a.children[index].innerText.trim();
+        let B = b.children[index].innerText.trim();
+
+        // "-" varsa en sona at
+        if (A === "-") return 1;
+        if (B === "-") return -1;
+
+        A = parseFloat(A.replace(",", "."));
+        B = parseFloat(B.replace(",", "."));
+
+        return (A - B) * direction;
+    });
+
+    rows.forEach(row => table.appendChild(row));
+});
+</script>
+
+</body>
+</html>

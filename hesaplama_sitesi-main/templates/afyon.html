@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Adıyaman LGS Okulları</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.divTable {
+    display: table;
+    width: 60%;
+      
+    margin: 20px auto;
+    border-collapse: collapse;
+    
+    background: #fff;
+}
+
+.row {
+    display: table-row;
+}
+
+.row:first-child {
+    background: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell {
+    display: table-cell;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+.row:nth-child(even):not(:first-child) {
+    background: #f2f2f2;
+}
+
+.row:not(:first-child):hover {
+    background: #e6f2ff;
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+    .divTable { display: block; }
+    .row { display: block; margin-bottom: 15px; border: 1px solid #ccc; }
+    .row:first-child { display: none; }
+    .cell {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    .cell::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Adıyaman LGS Liseleri</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Okul ara...">
+    <select id="sort">
+        <option value="">Sırala</option>
+        <option value="puan">Taban Puanı (Yüksek → Düşük)</option>
+        <option value="yuzde">Yüzdelik Dilim (Düşük → Yüksek)</option>
+    </select>
+</div>
+
+
+
+    <!-- 🔽 TÜM ADIYAMAN OKULLARI -->
+<div class="divTable" id="table">
+    <div class="row">
+        <div class="cell">Okul Adı</div>
+        <div class="cell">Okul Türü</div>
+        <div class="cell">Öğretim Şekli</div>
+        <div class="cell">Taban Puanı<br>(2026)</div>
+        <div class="cell">Yüzdelik Dilim<br>(2026)</div>
+    </div>
+
+
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / MERKEZ / Süleyman Demirel Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">465.3052</div>
+        <div class="cell">2.08</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / MERKEZ / Kamil Miras Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">441.7161</div>
+        <div class="cell">4.66</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / MERKEZ / Afyon Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">419.0427</div>
+        <div class="cell">7.75</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / BOLVADİN / Ayfer-Ceylan EMET Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">406.93</div>
+        <div class="cell">9.61</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / SANDIKLI / Sandıklı Türk Telekom Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">392.3982</div>
+        <div class="cell">12.01</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / DİNAR / Dinar Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">387.9054</div>
+        <div class="cell">12.77</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / EMİRDAĞ / Emirdağ Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">360.1897</div>
+        <div class="cell">17.87</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / MERKEZ / TOKİ Sosyal Bilimler Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunmayan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">357.2427</div>
+        <div class="cell">18.45</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / BOLVADİN / Raziye Sultan-Yusuf Kayabaşı Sosyal Bilimler Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunmayan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">325.3127</div>
+        <div class="cell">25.28</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / MERKEZ / Afyonkarahisar Atatürk Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">324.9994</div>
+        <div class="cell">25.35</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / MERKEZ / Afyonkarahisar Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">320.8521</div>
+        <div class="cell">26.31</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / DİNAR / Dinar Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">292.4329</div>
+        <div class="cell">33.58</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / MERKEZ / Afyonkarahisar Hattat Ahmet Karahisari Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">285.7891</div>
+        <div class="cell">35.84</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / SANDIKLI / Sandıklı Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">284.1579</div>
+        <div class="cell">36.42</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / ÇAY / Çay Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">281.5873</div>
+        <div class="cell">37.34</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / ŞUHUT / Şuhut Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">277.7901</div>
+        <div class="cell">38.71</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / İSCEHİSAR / İscehisar Mehmet Çakmak Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">247.7358</div>
+        <div class="cell">49.49</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / MERKEZ / Afyonkarahisar Şehit Yunus Çiçek Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">247.6686</div>
+        <div class="cell">49.51</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / BOLVADİN / Bolvadin TOBB Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">245.5695</div>
+        <div class="cell">50.26</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / MERKEZ / Afyonkarahisar Şehit Yunus Çiçek Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">235.8706</div>
+        <div class="cell">53.74</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / MERKEZ / Afyonkarahisar Gazi Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">216.7869</div>
+        <div class="cell">65.04</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / MERKEZ / Afyonkarahisar Gazi Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">211.867</div>
+        <div class="cell">68.26</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / MERKEZ / Afyonkarahisar Gazi Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">200.5248</div>
+        <div class="cell">75.68</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / MERKEZ / Afyonkarahisar Şehit Yunus Çiçek Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">197.3532</div>
+        <div class="cell">77.76</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / EMİRDAĞ / Emirdağ Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">195.1041</div>
+        <div class="cell">79.23</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / SANDIKLI / Sandıklı Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">186.8964</div>
+        <div class="cell">84.31</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / SANDIKLI / Sandıklı Hisar Ticaret Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">180.8726</div>
+        <div class="cell">85.4</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / ŞUHUT / Şuhut Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">170.9403</div>
+        <div class="cell">87.19</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / DİNAR / Dinar Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">160.2233</div>
+        <div class="cell">89.13</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / EMİRDAĞ / Emirdağ Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">153.5922</div>
+        <div class="cell">90.32</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / EMİRDAĞ / Emirdağ Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">152.8979</div>
+        <div class="cell">90.45</div>
+    </div>
+    <div class="row">
+        <div class="cell">AFYONKARAHİSAR / MERKEZ / Afyonkarahisar Şehit Yunus Çiçek Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">150.963</div>
+        <div class="cell">90.8</div>
+    </div>
+</div>
+
+<script>
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const table = document.getElementById("table");
+
+/* Arama (aynı kalabilir) */
+search.addEventListener("input", () => {
+    const val = search.value.toLowerCase();
+    document.querySelectorAll("#table .row:not(:first-child)").forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(val) ? "" : "none";
+    });
+});
+
+/* ✅ DÜZELTİLMİŞ SIRALAMA */
+sort.addEventListener("change", () => {
+    const rows = Array.from(table.querySelectorAll(".row")).slice(1);
+
+    let index;
+    let direction;
+
+    if (sort.value === "puan") {
+        index = 4;        // Taban puanı sütunu
+        direction = -1;   // Büyükten küçüğe
+    } else if (sort.value === "yuzde") {
+        index = 5;        // Yüzdelik sütunu
+        direction = 1;    // Küçükten büyüğe
+    } else {
+        return;
+    }
+
+    rows.sort((a, b) => {
+        let A = a.children[index].innerText.trim();
+        let B = b.children[index].innerText.trim();
+
+        // "-" varsa en sona at
+        if (A === "-") return 1;
+        if (B === "-") return -1;
+
+        A = parseFloat(A.replace(",", "."));
+        B = parseFloat(B.replace(",", "."));
+
+        return (A - B) * direction;
+    });
+
+    rows.forEach(row => table.appendChild(row));
+});
+</script>
+
+</body>
+</html>

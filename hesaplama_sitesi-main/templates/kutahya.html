@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Adıyaman LGS Okulları</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.divTable {
+    display: table;
+    width: 60%;
+      
+    margin: 20px auto;
+    border-collapse: collapse;
+    
+    background: #fff;
+}
+
+.row {
+    display: table-row;
+}
+
+.row:first-child {
+    background: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell {
+    display: table-cell;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+.row:nth-child(even):not(:first-child) {
+    background: #f2f2f2;
+}
+
+.row:not(:first-child):hover {
+    background: #e6f2ff;
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+    .divTable { display: block; }
+    .row { display: block; margin-bottom: 15px; border: 1px solid #ccc; }
+    .row:first-child { display: none; }
+    .cell {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    .cell::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Adıyaman LGS Liseleri</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Okul ara...">
+    <select id="sort">
+        <option value="">Sırala</option>
+        <option value="puan">Taban Puanı (Yüksek → Düşük)</option>
+        <option value="yuzde">Yüzdelik Dilim (Düşük → Yüksek)</option>
+    </select>
+</div>
+
+<div class="divTable" id="table">
+    <div class="row">
+        <div class="cell">Okul Adı</div>
+        <div class="cell">Okul Türü</div>
+        <div class="cell">Öğretim Şekli</div>
+        <div class="cell">Taban Puanı<br>(2026)</div>
+        <div class="cell">Yüzdelik Dilim<br>(2026)</div>
+    </div>
+
+
+    <div class="row">
+        <div class="cell">KÜTAHYA / MERKEZ / Kütahya Nafi Güral Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">460.8703</div>
+        <div class="cell">2.51</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / TAVŞANLI / Tavşanlı 15 Temmuz Şehitler Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">437.4442</div>
+        <div class="cell">5.2</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / MERKEZ / Necip Fazıl Kısakürek Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">427.762</div>
+        <div class="cell">6.52</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / SİMAV / Simav Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">416.6786</div>
+        <div class="cell">8.1</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / GEDİZ / Gediz Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">406.6761</div>
+        <div class="cell">9.65</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / MERKEZ / Ali Güral Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">403.8296</div>
+        <div class="cell">10.12</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / MERKEZ / Aysel-Selahattin Erkasap Sosyal Bilimler Lisesi</div>
+        <div class="cell">Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">372.2961</div>
+        <div class="cell">15.57</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / MERKEZ / Kütahya Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">370.6072</div>
+        <div class="cell">15.88</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / TAVŞANLI / Tavşanlı Borsa İstanbul Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">367.2801</div>
+        <div class="cell">16.5</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / MERKEZ / Kütahya Akşemsettin Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">346.6289</div>
+        <div class="cell">20.6</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / TAVŞANLI / Tavşanlı Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">343.3769</div>
+        <div class="cell">21.29</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / MERKEZ / TOBB Kütahya OSB Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">335.8543</div>
+        <div class="cell">22.9</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / MERKEZ / Şehit Selim Cansız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">328.4084</div>
+        <div class="cell">24.56</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / TAVŞANLI / Tavşanlı Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">324.2098</div>
+        <div class="cell">25.53</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / MERKEZ / TOBB Kütahya OSB Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">313.5812</div>
+        <div class="cell">28.07</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / MERKEZ / TOBB Kütahya OSB Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">288.239</div>
+        <div class="cell">34.96</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / SİMAV / Simav Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">277.2739</div>
+        <div class="cell">38.89</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / MERKEZ / Atatürk Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">260.3697</div>
+        <div class="cell">44.95</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / MERKEZ / Kütahya Ticaret ve Sanayi Odası Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">247.124</div>
+        <div class="cell">49.71</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / TAVŞANLI / Tavşanlı Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">246.9534</div>
+        <div class="cell">49.77</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / MERKEZ / Kütahya Ticaret ve Sanayi Odası Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">229.1797</div>
+        <div class="cell">56.94</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / EMET / Emet Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">213.7913</div>
+        <div class="cell">67</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / SİMAV / Simav Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">209.9727</div>
+        <div class="cell">69.5</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / MERKEZ / Prof. Dr. Necmettin Erbakan Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">207.6817</div>
+        <div class="cell">71</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / TAVŞANLI / Tavşanlı Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">199.816</div>
+        <div class="cell">76.15</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / TAVŞANLI / Tavşanlı Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">194.4304</div>
+        <div class="cell">79.67</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / GEDİZ / Gediz Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">193.7847</div>
+        <div class="cell">80.09</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / ÇAVDARHİSAR / Çavdarhisar Tarım Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">183.8852</div>
+        <div class="cell">84.85</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / GEDİZ / Gediz Yunus Emre Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">176.9357</div>
+        <div class="cell">86.11</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / ÇAVDARHİSAR / Çavdarhisar Tarım Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">173.8111</div>
+        <div class="cell">86.67</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / MERKEZ / Devlet Hatun Kız Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız</div>
+        <div class="cell">161.5752</div>
+        <div class="cell">88.88</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / SİMAV / Şehit Emre Üçkan Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">154.797</div>
+        <div class="cell">90.11</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / TAVŞANLI / Tavşanlı Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">154.3827</div>
+        <div class="cell">90.18</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / TAVŞANLI / Tavşanlı Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">152.3204</div>
+        <div class="cell">90.55</div>
+    </div>
+    <div class="row">
+        <div class="cell">KÜTAHYA / GEDİZ / Gediz Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">147.8394</div>
+        <div class="cell">91.36</div>
+    </div>
+</div>
+
+<script>
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const table = document.getElementById("table");
+
+/* Arama (aynı kalabilir) */
+search.addEventListener("input", () => {
+    const val = search.value.toLowerCase();
+    document.querySelectorAll("#table .row:not(:first-child)").forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(val) ? "" : "none";
+    });
+});
+
+/* ✅ DÜZELTİLMİŞ SIRALAMA */
+sort.addEventListener("change", () => {
+    const rows = Array.from(table.querySelectorAll(".row")).slice(1);
+
+    let index;
+    let direction;
+
+    if (sort.value === "puan") {
+        index = 4;        // Taban puanı sütunu
+        direction = -1;   // Büyükten küçüğe
+    } else if (sort.value === "yuzde") {
+        index = 5;        // Yüzdelik sütunu
+        direction = 1;    // Küçükten büyüğe
+    } else {
+        return;
+    }
+
+    rows.sort((a, b) => {
+        let A = a.children[index].innerText.trim();
+        let B = b.children[index].innerText.trim();
+
+        // "-" varsa en sona at
+        if (A === "-") return 1;
+        if (B === "-") return -1;
+
+        A = parseFloat(A.replace(",", "."));
+        B = parseFloat(B.replace(",", "."));
+
+        return (A - B) * direction;
+    });
+
+    rows.forEach(row => table.appendChild(row));
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

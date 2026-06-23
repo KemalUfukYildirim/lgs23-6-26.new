@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Adıyaman LGS Okulları</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.divTable {
+    display: table;
+    width: 60%;
+      
+    margin: 20px auto;
+    border-collapse: collapse;
+    
+    background: #fff;
+}
+
+.row {
+    display: table-row;
+}
+
+.row:first-child {
+    background: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell {
+    display: table-cell;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+.row:nth-child(even):not(:first-child) {
+    background: #f2f2f2;
+}
+
+.row:not(:first-child):hover {
+    background: #e6f2ff;
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+    .divTable { display: block; }
+    .row { display: block; margin-bottom: 15px; border: 1px solid #ccc; }
+    .row:first-child { display: none; }
+    .cell {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    .cell::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Adıyaman LGS Liseleri</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Okul ara...">
+    <select id="sort">
+        <option value="">Sırala</option>
+        <option value="puan">Taban Puanı (Yüksek → Düşük)</option>
+        <option value="yuzde">Yüzdelik Dilim (Düşük → Yüksek)</option>
+    </select>
+</div>
+
+
+
+    <!-- 🔽 TÜM ADIYAMAN OKULLARI -->
+<div class="divTable" id="table">
+    <div class="row">
+        <div class="cell">Okul Adı</div>
+        <div class="cell">Okul Türü</div>
+        <div class="cell">Öğretim Şekli</div>
+        <div class="cell">Taban Puanı<br>(2026)</div>
+        <div class="cell">Yüzdelik Dilim<br>(2026)</div>
+    </div>
+
+    <div class="row">
+        <div class="cell">GİRESUN / MERKEZ / Giresun Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">446.5159</div>
+        <div class="cell">4.09</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / KEŞAP / Keşap Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">428.3733</div>
+        <div class="cell">6.43</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / BULANCAK / Bulancak Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">408.2937</div>
+        <div class="cell">9.39</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / GÖRELE / Görele Nihat Gürel Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">387.0189</div>
+        <div class="cell">12.92</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / MERKEZ / Hamdi Bozbağ Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">386.524</div>
+        <div class="cell">13.01</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / MERKEZ / Giresun Sosyal Bilimler Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunmayan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">364.7622</div>
+        <div class="cell">16.99</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / MERKEZ / Giresun Sosyal Bilimler Lisesi</div>
+        <div class="cell">Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">356.0184</div>
+        <div class="cell">18.69</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / MERKEZ / Giresun Nurettin Canikli Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">355.5276</div>
+        <div class="cell">18.79</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / ŞEBİNKARAHİSAR / Şebinkarahisar Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">300.281</div>
+        <div class="cell">31.51</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / BULANCAK / Bulancak Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">239.9266</div>
+        <div class="cell">52.29</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / EYNESİL / Eynesil Borsa İstanbul Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">229.6514</div>
+        <div class="cell">56.63</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / TİREBOLU / Tirebolu Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">222.5252</div>
+        <div class="cell">61.29</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / MERKEZ / Yeşil Giresun Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">211.4408</div>
+        <div class="cell">68.54</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / MERKEZ / Giresun Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">202.7794</div>
+        <div class="cell">74.21</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / MERKEZ / Giresun 125. Yıl Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">197.2829</div>
+        <div class="cell">77.81</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / PİRAZİZ / Piraziz Şehit Öner Güner Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">192.222</div>
+        <div class="cell">81.12</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / TİREBOLU / Tirebolu Piri Reis Denizcilik Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">190.9594</div>
+        <div class="cell">81.94</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / ESPİYE / Şehit Murat Şahin Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">189.8249</div>
+        <div class="cell">82.76</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / MERKEZ / Giresun Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">182.1445</div>
+        <div class="cell">85.17</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / MERKEZ / Yeşil Giresun Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">182.101</div>
+        <div class="cell">85.18</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / BULANCAK / Bulancak Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">177.8006</div>
+        <div class="cell">85.95</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / GÖRELE / Şehit Teğmen Furkan Yayla Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">168.9872</div>
+        <div class="cell">87.54</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / ŞEBİNKARAHİSAR / Şebinkarahisar Sait Tonbul Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">161.6215</div>
+        <div class="cell">88.87</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / TİREBOLU / Şehit Yunus Yılmaz Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">160.6533</div>
+        <div class="cell">89.05</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / MERKEZ / Giresun Zübeyde Hanım Kız Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız</div>
+        <div class="cell">158.2765</div>
+        <div class="cell">89.48</div>
+    </div>
+    <div class="row">
+        <div class="cell">GİRESUN / PİRAZİZ / Piraziz İsmail Yücel Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">155.9822</div>
+        <div class="cell">89.89</div>
+    </div>
+</div>
+
+<script>
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const table = document.getElementById("table");
+
+/* Arama (aynı kalabilir) */
+search.addEventListener("input", () => {
+    const val = search.value.toLowerCase();
+    document.querySelectorAll("#table .row:not(:first-child)").forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(val) ? "" : "none";
+    });
+});
+
+/* ✅ DÜZELTİLMİŞ SIRALAMA */
+sort.addEventListener("change", () => {
+    const rows = Array.from(table.querySelectorAll(".row")).slice(1);
+
+    let index;
+    let direction;
+
+    if (sort.value === "puan") {
+        index = 4;        // Taban puanı sütunu
+        direction = -1;   // Büyükten küçüğe
+    } else if (sort.value === "yuzde") {
+        index = 5;        // Yüzdelik sütunu
+        direction = 1;    // Küçükten büyüğe
+    } else {
+        return;
+    }
+
+    rows.sort((a, b) => {
+        let A = a.children[index].innerText.trim();
+        let B = b.children[index].innerText.trim();
+
+        // "-" varsa en sona at
+        if (A === "-") return 1;
+        if (B === "-") return -1;
+
+        A = parseFloat(A.replace(",", "."));
+        B = parseFloat(B.replace(",", "."));
+
+        return (A - B) * direction;
+    });
+
+    rows.forEach(row => table.appendChild(row));
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,532 @@
+/* Stil değişikliği yok, sadece mobil uyum için düzenlendi */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff;
+    color: #333;
+    margin: 0 auto;
+    padding: 0 auto;
+}
+
+h2 {
+    text-align: center;
+    color: #fd4e19;
+    
+    font-size: 2.2em;
+    /* Başlığın tabloya olan uzaklığını ayarlamak için pozitif bir margin-bottom verildi */
+    /* artırıldı: yazılı turuncu başlık ile tablo arasındaki boşluk daha fazla olsun */
+    margin-bottom: 8cm; /* tablo başlığından birkaç santimetre aşağıdaki boşluk */
+    letter-spacing: 1px;
+    background-size: 5cm;
+}
+
+table {
+    width: 70%;
+    margin: 0 auto 13px auto;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #0054d3cc;
+    color: white;
+    font-size: 1.2em;
+    font-weight: 100;
+    flex-wrap: wrap;
+}
+
+td {
+    font-size: 1.1em;
+    background-color: #f3f4f6;
+    border: 1px solid #b0bec5;
+    padding: 3.6px;
+}
+
+input[type="number"] {
+    width: 70%;
+    padding: 10px;
+    font-size: 1em;
+    border: 1px solid #d7dcdc;
+    border-radius: 0px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: border 0.3s ease;
+    background-color: #ffffff;
+    flex-wrap: wrap;
+}
+
+input[type="number"]:focus {
+    border-color: #d0863c;
+    outline: none;
+}
+
+/* Butonların yatayda ortalanması ve genel görünümü */
+
+
+
+@media (max-width: 768px){
+    input[type="number"]{
+        width: 65%;
+    }
+    
+}
+@media (max-width: 768px){
+    th{
+        width: 12%;
+    }
+    
+}
+
+
+/* MOBİL UYUMLULUK DÜZENLEMELERİ */
+@media (max-width: 768px) {
+    /* Tablo ve butonların mobil ekranlarda daha geniş olması için */
+    #ist,table, button {
+        width: 83%; /* Genişlik %95'e çekildi */
+    }
+
+    /* Tablo ve butonların yatayda ortalanması için */
+    table, button, input[type="number"] {
+        margin-left: auto;
+        margin-right: auto;
+        display: block; /* margin: auto'nun çalışması için */
+    }
+
+    /* Mobil ekranlarda daha rahat okunabilmesi için font boyutları küçültüldü */
+    h2 {
+        font-size: 1.5em; /* Başlık font boyutu küçültüldü */
+    }
+
+    th, td {
+        font-size: 1em;
+    }
+}
+
+h5 {
+    font-family: monospace;
+}
+
+    button {
+        font-size: 1em;
+        padding: 10px;
+    }
+
+
+/* Diğer CSS kodları aynen bırakıldı */
+h5 {
+    color: #d32f2f;
+}
+
+.result-table-wrapper {
+    width: 70%;
+    margin: 0 auto 20px auto;
+}
+
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    box-sizing: border-box;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border: 1px solid #a7c6ff;
+    background-color: #f5f9ff;
+}
+
+.result-table th {
+    font-weight: 200;
+    border-bottom: 1px solid #0054d3cc;
+    padding: 1px 0.75px;
+    background-color: #0054d3cc;
+    
+}
+
+
+
+
+
+
+
+
+
+@media (max-width: 768px) {
+    .result-table-wrapper {
+        width: 100%;
+        padding: 0 10px;
+    }
+    .result-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    .result-table thead, .result-table tbody, .result-table th, .result-table td, .result-table tr {
+        display: table;
+        width: auto;
+        white-space: nowrap;
+    }
+    .result-table thead th {
+        text-align: center;
+    }
+}
+th{
+    font-family: sans-serif;
+    font-size: 105%;
+    padding: auto;
+}
+
+h1 {
+    /* reduce bottom gap and ensure no top margin so heading sits higher on the page */
+    margin: 0.5cm 0 2cm 0; /* top right bottom left */
+    color: #ffffff;
+    
+}
+
+/* container for the main heading, allow slight upward shift if needed */
+.baslik-kapsayici {
+    margin-top: -0.01cm; /* pull heading up a bit */
+}
+
+h6 {
+    height: 10cm;
+    color: #ffffff;
+}
+
+.item__img {
+    width: 8cm;
+    margin-left: 32.199cm;
+    margin-bottom: -6.425cm;
+}
+
+select {
+    background-color: #ffffffcc;
+    width: 6cm;
+    display: block;
+    font-size: medium;
+    padding: 0.1cm;
+    margin-top: 3cm;
+    margin-right: 1.5cm;
+    margin-left: auto;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+select:hover {
+    border-color: #d0863c;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#ksi {
+    color: rgb(32, 103, 179);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: cm;
+    font-weight: 300;
+}
+
+#qw {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: #d32f2f;
+    text-align: center;
+    font-weight: 700;
+}
+
+#u {
+    color: #d32f2f;
+}
+
+#y {
+    color: #d32f2f;
+}
+
+#a {
+    color: #d32f2f;
+}
+
+#baslik {
+    font-family: 'Times New Roman', Times, serif;
+    color: rgb(69, 106, 216);
+}
+
+#gti {
+    color: #ff5722;
+}
+
+/* lise.html specific styles */
+.page-title {
+    text-align: left;
+    color: #fd4e19;
+    font-size: 1.1em;
+    margin: 20px auto;
+    max-width: 800px;
+    position: relative;
+    padding-left: 15px;
+    
+}
+.page-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 30px;
+    width: 4px;
+    background-color: #00bcd4;
+}
+
+/* hide intro paragraph if still present */
+.intro { display: none; }
+
+#jhs {
+    list-style: none;
+    padding: 0;
+    margin: 20px auto 40px;
+    max-width: 800px;
+    background-color: royalblue;
+}
+
+#jhs li {
+    margin: 0;
+}
+
+#jhs li a {
+    text-decoration: none;
+    font-size: 16px;
+    color: #f90e0e;
+    transition: color 0.3s;
+    padding: 8px 0;
+    display: block;
+}
+
+#jhs li a:hover {
+    color: #f90e0e;
+}
+
+
+
+h3 {
+    color: rgb(69, 106, 216);
+}
+
+.main-header {
+    text-align: center;
+    padding: 20px;
+}
+
+#rvp {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #d32f2f;
+    
+}
+
+/* improved header note styling */
+.header-note {
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: 18px;
+    
+    
+    
+    
+    
+    text-align: center;
+}
+
+#jm {
+    font-size: 16px;
+    margin: 0 auto;
+    max-width: 900px;
+    color: #555;text-align: left;
+}
+
+.main-content {
+    padding: 20px;
+}
+
+#jhs {
+    list-style: none;
+    
+    margin: 20px auto;
+    max-width: 800px;
+    background-color: rgb(255, 255, 255); 
+    width: 80cm;
+                background-color: #ffffff; 
+    
+    /* İçeriğin kenarlardan sıkışmaması için verilen iç boşluk (senin bahsettiğin padding) */
+    padding: 40px 30px; 
+    
+    /* Kartın köşelerini yumuşatmak için */
+    border-radius: 0px; 
+    
+    /* İşte o "arkada" hissini veren, gölgeyi oluşturan asıl büyü burada: */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.234), 0 2px 4px -1px rgba(9, 9, 9, 0.026);
+    
+    /* Kartın sayfada çok yayılmaması için sınır */
+    max-width: 850px;
+    margin: 20px 0 20px 180px; /* Biraz sağa yöneldi */
+    
+}
+
+#jhs li {
+    margin: 0;
+}
+
+#jhs li a {
+    text-decoration: none;
+    font-size: 16px;
+    color: #f40000;
+    transition: color 0.3s;
+    padding: 8px 0;
+}
+
+#jhs li a:hover {
+    color: #f40000;
+}
+
+footer {
+    background-color: green;
+    color: white;
+    text-align: center;
+    padding: 15px 10px;
+    font-size: 11px;
+    margin-top: 60px;
+    margin-bottom: 200px;
+    border-radius: 15px;
+    max-width: 60%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#bnr{
+    color: #fd4e19;
+    text-align: center;
+    margin-bottom: 10px;
+    
+    max-width: 45%;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 10px;
+    font-size: 35px;
+    
+}
+.ad-slot {
+    width: 100%;
+    height: 250px;
+    background-color: #ffffff;
+    margin: 20px 0;
+}
+
+.ad-slot2 {
+    width: 100%;
+    height: 200px;
+    background-color: #ffffff;
+    margin: 20px 0;
+}
+
+.ad-slot3 {
+    width: 100%;
+    height: 200px;
+    background-color: #ffffff;
+    margin: 20px 0;
+}
+
+.ad-slot4 {
+    width: 100%;
+    height: 125px;
+    background-color: #ffffff;
+    margin: 20px 0;
+}
+
+.ad-slot1 {
+    width: 100%;
+    height: 125px;
+    background-color: #ffffff;
+    margin: 20px 0;
+}
+
+#dersler-baslik{
+    
+    font-size: 115%;
+}
+
+#dogru-baslik{
+    
+    font-size: 125%;
+}
+#yanlis-baslik{
+    font-family: sans-serif;
+    font-size: 125%;
+}
+#net-baslik{
+    
+    font-size: 108%;
+}
+
+#temizle-btn{
+    width: 70%;
+    margin: 4px auto;
+    display: block;
+    padding: 11px;
+    font-size: 1.1em;
+    background-color: #fd4e19;
+    color: white;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#hesapla-btn{
+        width: 70%;
+    margin: 4px auto;
+    display: block;
+    padding: 11px;
+    font-size: 1.1em;
+    background-color: #fd4e19;
+    color: white;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+
+}
+
+#wq{
+    color: rgb(26, 23, 23);
+    font-size: larger;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana,times new roman, serif;
+    
+}
+#ke{
+    color: #cc0000;
+    font-size: larger;
+}
+
+#\33 st {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+#\33 st li {
+  border-bottom: 1px solid #d7d2d2; 
+  padding: 6px 0; /* Boşluğu 15px'ten 6px'e düşürerek satırları yaklaştırdık */
+  display: flex;
+  align-items: center;
+  line-height: 1.2; /* Satır yüksekliğini daralttık */
+}
+
+#\33 st li::before {
+  content: ">";
+  color: #007bff;
+  font-weight: bold;
+  margin-right: 8px;
+  font-family: Arial, monospace, sans-serif;
+}
+
+#\33 st li a {
+  text-decoration: none;
+  color: #e62117;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  display: inline-block;
+}

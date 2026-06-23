@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Adıyaman LGS Okulları</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.divTable {
+    display: table;
+    width: 60%;
+      
+    margin: 20px auto;
+    border-collapse: collapse;
+    
+    background: #fff;
+}
+
+.row {
+    display: table-row;
+}
+
+.row:first-child {
+    background: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell {
+    display: table-cell;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+.row:nth-child(even):not(:first-child) {
+    background: #f2f2f2;
+}
+
+.row:not(:first-child):hover {
+    background: #e6f2ff;
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+    .divTable { display: block; }
+    .row { display: block; margin-bottom: 15px; border: 1px solid #ccc; }
+    .row:first-child { display: none; }
+    .cell {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    .cell::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Adıyaman LGS Liseleri</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Okul ara...">
+    <select id="sort">
+        <option value="">Sırala</option>
+        <option value="puan">Taban Puanı (Yüksek → Düşük)</option>
+        <option value="yuzde">Yüzdelik Dilim (Düşük → Yüksek)</option>
+    </select>
+</div>
+
+
+
+    <!-- 🔽 TÜM ADIYAMAN OKULLARI -->
+<div class="divTable" id="table">
+    <div class="row">
+        <div class="cell">Okul Adı</div>
+        <div class="cell">Okul Türü</div>
+        <div class="cell">Öğretim Şekli</div>
+        <div class="cell">Taban Puanı<br>(2026)</div>
+        <div class="cell">Yüzdelik Dilim<br>(2026)</div>
+    </div>
+
+    <div class="row">
+        <div class="cell">MANİSA / YUNUSEMRE / Manisa Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">476.982</div>
+        <div class="cell">1.07</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / TURGUTLU / Halil Kale Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">467.8227</div>
+        <div class="cell">1.85</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / AKHİSAR / Macide-Ramiz Taşkınlar Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">458.6073</div>
+        <div class="cell">2.74</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / YUNUSEMRE / Manisa TOBB Bülent Koşmaz Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">454.8736</div>
+        <div class="cell">3.14</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / SOMA / Soma Borsa İstanbul Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">447.3769</div>
+        <div class="cell">3.99</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / ŞEHZADELER / Şehzadeler Gediz Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">445.381</div>
+        <div class="cell">4.22</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / ALAŞEHİR / Alaşehir Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">438.3893</div>
+        <div class="cell">5.08</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / YUNUSEMRE / Fatih Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">430.081</div>
+        <div class="cell">6.19</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / DEMİRCİ / Necip Fazıl Kısakürek Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">403.2263</div>
+        <div class="cell">10.22</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / SOMA / Soma Cemil Meriç Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">391.296</div>
+        <div class="cell">12.2</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / AKHİSAR / Akhisar Şeyh İsa Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">391.0463</div>
+        <div class="cell">12.24</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / SALİHLİ / Salihli Sekine Evren Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">387.376</div>
+        <div class="cell">12.86</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / ALAŞEHİR / Ahmet Altan Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">382.3208</div>
+        <div class="cell">13.75</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / YUNUSEMRE / Manisa Sosyal Bilimler Lisesi</div>
+        <div class="cell">Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">382.3102</div>
+        <div class="cell">13.75</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / TURGUTLU / Turgutlu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">370.3614</div>
+        <div class="cell">15.93</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / SOMA / Ali Uzunoğlu Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">361.5298</div>
+        <div class="cell">17.61</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / AKHİSAR / Hilaliye Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">344.369</div>
+        <div class="cell">21.08</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / KULA / Kula Bekir Sacide Keleşoğlu Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">335.4931</div>
+        <div class="cell">22.98</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / DEMİRCİ / Demirci Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">335.0443</div>
+        <div class="cell">23.08</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / SALİHLİ / Salihli Necip Fazıl Kısakürek Sosyal Bilimler Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunmayan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">332.603</div>
+        <div class="cell">23.62</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / SARUHANLI / Saruhanlı Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">327.2891</div>
+        <div class="cell">24.82</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / YUNUSEMRE / Merkez Efendi Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">312.2199</div>
+        <div class="cell">28.4</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / AKHİSAR / Hilaliye Şahin Yılmaz Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">308.3945</div>
+        <div class="cell">29.37</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / KIRKAĞAÇ / Eczacı Engin Ümmetoğlu Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">259.1853</div>
+        <div class="cell">45.38</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / YUNUSEMRE / Şehit Fatih Kalu Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">257.5238</div>
+        <div class="cell">45.98</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / YUNUSEMRE / Polinas Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">253.6916</div>
+        <div class="cell">47.35</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / SALİHLİ / Salihli Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">253.151</div>
+        <div class="cell">47.54</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / YUNUSEMRE / Polinas Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">251.0399</div>
+        <div class="cell">48.3</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / ALAŞEHİR / Alaşehir Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">250.5315</div>
+        <div class="cell">48.48</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / TURGUTLU / Hasan Ferdi Turgutlu Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">247.4159</div>
+        <div class="cell">49.6</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / YUNUSEMRE / Çukurova Kimya Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">244.4967</div>
+        <div class="cell">50.65</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / AKHİSAR / Aliya İzzetbegoviç Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">240.5239</div>
+        <div class="cell">52.07</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / SALİHLİ / Salihli Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">233.8418</div>
+        <div class="cell">54.47</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / TURGUTLU / Hasan Ferdi Turgutlu Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">227.9025</div>
+        <div class="cell">57.77</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / GÖRDES / Gördes Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">225.2523</div>
+        <div class="cell">59.51</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / ŞEHZADELER / Manisa Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">222.7483</div>
+        <div class="cell">61.14</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / YUNUSEMRE / Yunus Emre Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">211.6233</div>
+        <div class="cell">68.42</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / SALİHLİ / Şahin Şen Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">201.3429</div>
+        <div class="cell">75.15</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / DEMİRCİ / Ahi Evran Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">196.7856</div>
+        <div class="cell">78.13</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / ALAŞEHİR / Şehit Efkan Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">183.3522</div>
+        <div class="cell">84.95</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / ŞEHZADELER / Manisa Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">180.16</div>
+        <div class="cell">85.53</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / SELENDİ / Selendi Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">179.8247</div>
+        <div class="cell">85.59</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / AKHİSAR / Kayhan Ergun Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">177.1301</div>
+        <div class="cell">86.07</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / AKHİSAR / Akhisar Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">176.5827</div>
+        <div class="cell">86.17</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / TURGUTLU / Turgutlu Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">166.2792</div>
+        <div class="cell">88.03</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / ŞEHZADELER / Arif Çeler Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">162.9328</div>
+        <div class="cell">88.64</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / YUNUSEMRE / Yunus Emre Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">162.239</div>
+        <div class="cell">88.76</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / SALİHLİ / Şehit Mustafa Serin Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">161.744</div>
+        <div class="cell">88.85</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / SOMA / Soma Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">161.1098</div>
+        <div class="cell">88.97</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / KIRKAĞAÇ / Kırkağaç Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">158.6703</div>
+        <div class="cell">89.41</div>
+    </div>
+    <div class="row">
+        <div class="cell">MANİSA / TURGUTLU / Cahit Gönlübol Kız Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız</div>
+        <div class="cell">158.5078</div>
+        <div class="cell">89.44</div>
+    </div>
+</div>
+
+
+<script>
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const table = document.getElementById("table");
+
+/* Arama (aynı kalabilir) */
+search.addEventListener("input", () => {
+    const val = search.value.toLowerCase();
+    document.querySelectorAll("#table .row:not(:first-child)").forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(val) ? "" : "none";
+    });
+});
+
+/* ✅ DÜZELTİLMİŞ SIRALAMA */
+sort.addEventListener("change", () => {
+    const rows = Array.from(table.querySelectorAll(".row")).slice(1);
+
+    let index;
+    let direction;
+
+    if (sort.value === "puan") {
+        index = 4;        // Taban puanı sütunu
+        direction = -1;   // Büyükten küçüğe
+    } else if (sort.value === "yuzde") {
+        index = 5;        // Yüzdelik sütunu
+        direction = 1;    // Küçükten büyüğe
+    } else {
+        return;
+    }
+
+    rows.sort((a, b) => {
+        let A = a.children[index].innerText.trim();
+        let B = b.children[index].innerText.trim();
+
+        // "-" varsa en sona at
+        if (A === "-") return 1;
+        if (B === "-") return -1;
+
+        A = parseFloat(A.replace(",", "."));
+        B = parseFloat(B.replace(",", "."));
+
+        return (A - B) * direction;
+    });
+
+    rows.forEach(row => table.appendChild(row));
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Adıyaman LGS Okulları</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.divTable {
+    display: table;
+    width: 60%;
+      
+    margin: 20px auto;
+    border-collapse: collapse;
+    
+    background: #fff;
+}
+
+.row {
+    display: table-row;
+}
+
+.row:first-child {
+    background: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell {
+    display: table-cell;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+.row:nth-child(even):not(:first-child) {
+    background: #f2f2f2;
+}
+
+.row:not(:first-child):hover {
+    background: #e6f2ff;
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+    .divTable { display: block; }
+    .row { display: block; margin-bottom: 15px; border: 1px solid #ccc; }
+    .row:first-child { display: none; }
+    .cell {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    .cell::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Adıyaman LGS Liseleri</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Okul ara...">
+    <select id="sort">
+        <option value="">Sırala</option>
+        <option value="puan">Taban Puanı (Yüksek → Düşük)</option>
+        <option value="yuzde">Yüzdelik Dilim (Düşük → Yüksek)</option>
+    </select>
+</div>
+
+
+
+    <!-- 🔽 TÜM ADIYAMAN OKULLARI -->
+<div class="divTable" id="table">
+    <div class="row">
+        <div class="cell">Okul Adı</div>
+        <div class="cell">Okul Türü</div>
+        <div class="cell">Öğretim Şekli</div>
+        <div class="cell">Taban Puanı<br>(2026)</div>
+        <div class="cell">Yüzdelik Dilim<br>(2026)</div>
+    </div>
+
+
+    <div class="row">
+        <div class="cell">KAYSERİ / KOCASİNAN / Osman Ulubaş Kayseri Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">483.2808</div>
+        <div class="cell">0.63</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / KOCASİNAN / Sümer Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">475.1427</div>
+        <div class="cell">1.24</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Kayseri Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">462.7496</div>
+        <div class="cell">2.34</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / KOCASİNAN / Nuh Mehmet Küçükçalık Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">459.0691</div>
+        <div class="cell">2.69</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / KOCASİNAN / Sami Yangın Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">450.2872</div>
+        <div class="cell">3.66</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Melikgazi Belediyesi Mehmet Altun Havacılık ve Uzay Teknolojileri Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">444.0121</div>
+        <div class="cell">4.38</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Nuh Mehmet Baldöktü Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">443.0672</div>
+        <div class="cell">4.5</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Osman Ulubaş Köşk Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">436.9623</div>
+        <div class="cell">5.26</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / 50. Yıl Dedeman Fen ve Teknoloji Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">431.864</div>
+        <div class="cell">5.95</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Sema Yazar Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">428.6654</div>
+        <div class="cell">6.39</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Erciyes Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">419.4679</div>
+        <div class="cell">7.69</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Hacı Şükrü Baktır Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">417.2904</div>
+        <div class="cell">8.01</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Şehit Mustafa Sezgin Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">417.1906</div>
+        <div class="cell">8.02</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / DEVELİ / Develi Borsa İstanbul Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">415.9121</div>
+        <div class="cell">8.22</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Kayseri Kilim Sosyal Bilimler Lisesi</div>
+        <div class="cell">Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">404.5368</div>
+        <div class="cell">10</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Merkez Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">402.1953</div>
+        <div class="cell">10.39</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / BÜNYAN / Bünyan Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">401.3143</div>
+        <div class="cell">10.54</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / KOCASİNAN / Şehit Ömer Halisdemir Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">400.6108</div>
+        <div class="cell">10.65</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / YEŞİLHİSAR / Şehit Kübra Doğanay Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">394.0182</div>
+        <div class="cell">11.74</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / TALAS / Hidayet Aydoğan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">393.9723</div>
+        <div class="cell">11.74</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Ali Rıza Özderici Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">389.448</div>
+        <div class="cell">12.51</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / YAHYALI / Mustafa Koyuncu Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">380.812</div>
+        <div class="cell">14.02</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / TOMARZA / Tomarza Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">372.1564</div>
+        <div class="cell">15.6</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Kayseri Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">366.9837</div>
+        <div class="cell">16.56</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / TALAS / Yaman Dede Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">355.9104</div>
+        <div class="cell">18.71</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / KOCASİNAN / Taceddin Veli Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">349.0055</div>
+        <div class="cell">20.11</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Merkez Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">348.9797</div>
+        <div class="cell">20.11</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Kayseri Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">346.2164</div>
+        <div class="cell">20.69</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Kayseri Kadı Burhaneddin Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">343.9666</div>
+        <div class="cell">21.16</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / TALAS / Ömer-Serpil Özberber Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">325.357</div>
+        <div class="cell">25.27</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / PINARBAŞI / Pazarören Mimar Sinan Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">322.0993</div>
+        <div class="cell">26.02</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Merkez Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">318.1579</div>
+        <div class="cell">26.96</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / DEVELİ / Ahmed İslamoğlu Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">318.0533</div>
+        <div class="cell">26.99</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / KOCASİNAN / Uluslararası Kayseri İlahiyat Vakfı Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">310.4402</div>
+        <div class="cell">28.83</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / TALAS / Talas Atatürk Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">289.8806</div>
+        <div class="cell">34.37</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / KOCASİNAN / Arif Molu Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">280.4518</div>
+        <div class="cell">37.75</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / KOCASİNAN / Arif Molu Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">278.2423</div>
+        <div class="cell">38.54</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / İNCESU / Mustafa Özkan Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">270.9653</div>
+        <div class="cell">41.15</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Hürriyet Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">256.0946</div>
+        <div class="cell">46.49</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Türkiye Tekstil Sanayi İşverenleri Sendikası Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">247.394</div>
+        <div class="cell">49.61</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Hürriyet Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">246.4475</div>
+        <div class="cell">49.95</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Mimar Sinan Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">244.256</div>
+        <div class="cell">50.73</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Erciyes Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">239.3745</div>
+        <div class="cell">52.49</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Erciyes Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">226.5061</div>
+        <div class="cell">58.68</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Hürriyet Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">222.0803</div>
+        <div class="cell">61.58</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / TOMARZA / Tomarza Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">203.7414</div>
+        <div class="cell">73.58</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Türkiye Tekstil Sanayi İşverenleri Sendikası Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">200.365</div>
+        <div class="cell">75.79</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / YEŞİLHİSAR / Yeşilhisar Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">199.536</div>
+        <div class="cell">76.33</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / BÜNYAN / Naci Baydemir Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">188.3954</div>
+        <div class="cell">83.8</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / İNCESU / İncesu Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">185.4084</div>
+        <div class="cell">84.58</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / KOCASİNAN / Atatürk Kız Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız</div>
+        <div class="cell">184.4682</div>
+        <div class="cell">84.75</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / YAHYALI / İpek Hoca Hasan Türkmenoğlu Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">182.3642</div>
+        <div class="cell">85.13</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / DEVELİ / Muammer Kocatürk Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">163.5066</div>
+        <div class="cell">88.53</div>
+    </div>
+    <div class="row">
+        <div class="cell">KAYSERİ / MELİKGAZİ / Seyyid Burhaneddin Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">140.5482</div>
+        <div class="cell">92.68</div>
+    </div>
+</div>
+
+<script>
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const table = document.getElementById("table");
+
+/* Arama (aynı kalabilir) */
+search.addEventListener("input", () => {
+    const val = search.value.toLowerCase();
+    document.querySelectorAll("#table .row:not(:first-child)").forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(val) ? "" : "none";
+    });
+});
+
+/* ✅ DÜZELTİLMİŞ SIRALAMA */
+sort.addEventListener("change", () => {
+    const rows = Array.from(table.querySelectorAll(".row")).slice(1);
+
+    let index;
+    let direction;
+
+    if (sort.value === "puan") {
+        index = 4;        // Taban puanı sütunu
+        direction = -1;   // Büyükten küçüğe
+    } else if (sort.value === "yuzde") {
+        index = 5;        // Yüzdelik sütunu
+        direction = 1;    // Küçükten büyüğe
+    } else {
+        return;
+    }
+
+    rows.sort((a, b) => {
+        let A = a.children[index].innerText.trim();
+        let B = b.children[index].innerText.trim();
+
+        // "-" varsa en sona at
+        if (A === "-") return 1;
+        if (B === "-") return -1;
+
+        A = parseFloat(A.replace(",", "."));
+        B = parseFloat(B.replace(",", "."));
+
+        return (A - B) * direction;
+    });
+
+    rows.forEach(row => table.appendChild(row));
+});
+</script>
+
+</body>
+</html>

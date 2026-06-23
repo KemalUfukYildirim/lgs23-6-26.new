@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Adıyaman LGS Okulları</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.divTable {
+    display: table;
+    width: 60%;
+      
+    margin: 20px auto;
+    border-collapse: collapse;
+    
+    background: #fff;
+}
+
+.row {
+    display: table-row;
+}
+
+.row:first-child {
+    background: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell {
+    display: table-cell;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+.row:nth-child(even):not(:first-child) {
+    background: #f2f2f2;
+}
+
+.row:not(:first-child):hover {
+    background: #e6f2ff;
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+    .divTable { display: block; }
+    .row { display: block; margin-bottom: 15px; border: 1px solid #ccc; }
+    .row:first-child { display: none; }
+    .cell {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    .cell::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Adıyaman LGS Liseleri</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Okul ara...">
+    <select id="sort">
+        <option value="">Sırala</option>
+        <option value="puan">Taban Puanı (Yüksek → Düşük)</option>
+        <option value="yuzde">Yüzdelik Dilim (Düşük → Yüksek)</option>
+    </select>
+</div>
+
+<div class="divTable" id="table">
+    <div class="row">
+        <div class="cell">Okul Adı</div>
+        <div class="cell">Okul Türü</div>
+        <div class="cell">Öğretim Şekli</div>
+        <div class="cell">Taban Puanı<br>(2026)</div>
+        <div class="cell">Yüzdelik Dilim<br>(2026)</div>
+    </div>
+
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Kaya Karakaya Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">464.3938</div>
+        <div class="cell">2.18</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Cemil Meriç Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">446.3212</div>
+        <div class="cell">4.11</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Ahmet Kabaklı Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">431.2985</div>
+        <div class="cell">6.03</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Mehmet Koloğlu Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">412.8558</div>
+        <div class="cell">8.69</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Çubukbey Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">401.3786</div>
+        <div class="cell">10.52</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Şehit Eyyüp Oğuz Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">396.9568</div>
+        <div class="cell">11.25</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Elazığ Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">388.0947</div>
+        <div class="cell">12.74</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Elazığ Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">373.411</div>
+        <div class="cell">15.36</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Elazığ Ahmet Yesevi Sosyal Bilimler Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunmayan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">337.702</div>
+        <div class="cell">22.5</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / KOVANCILAR / Kovancılar Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">305.6951</div>
+        <div class="cell">30.08</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / KARAKOÇAN / Bahçelievler Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">304.6194</div>
+        <div class="cell">30.37</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Elazığ Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">257.3676</div>
+        <div class="cell">46.03</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Cumhuriyet Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">238.7343</div>
+        <div class="cell">52.71</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Elazığ Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">220.8839</div>
+        <div class="cell">62.36</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Gazi Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">217.5826</div>
+        <div class="cell">64.52</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Şehit Mehmet Öter Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">182.1479</div>
+        <div class="cell">85.17</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Şehit Mehmet Öter Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">175.7903</div>
+        <div class="cell">86.32</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Necip Güngör KISAPARMAK Ticaret Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">170.1062</div>
+        <div class="cell">87.34</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Elazığ Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">169.8163</div>
+        <div class="cell">87.39</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Hacı Hulusi Yahyagil Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">164.9823</div>
+        <div class="cell">88.27</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Necip Güngör KISAPARMAK Ticaret Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">151.914</div>
+        <div class="cell">90.63</div>
+    </div>
+    <div class="row">
+        <div class="cell">ELAZIĞ / MERKEZ / Necip Güngör KISAPARMAK Ticaret Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">133.6935</div>
+        <div class="cell">93.92</div>
+    </div>
+</div>
+<script>
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const table = document.getElementById("table");
+
+/* Arama (aynı kalabilir) */
+search.addEventListener("input", () => {
+    const val = search.value.toLowerCase();
+    document.querySelectorAll("#table .row:not(:first-child)").forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(val) ? "" : "none";
+    });
+});
+
+/* ✅ DÜZELTİLMİŞ SIRALAMA */
+sort.addEventListener("change", () => {
+    const rows = Array.from(table.querySelectorAll(".row")).slice(1);
+
+    let index;
+    let direction;
+
+    if (sort.value === "puan") {
+        index = 4;        // Taban puanı sütunu
+        direction = -1;   // Büyükten küçüğe
+    } else if (sort.value === "yuzde") {
+        index = 5;        // Yüzdelik sütunu
+        direction = 1;    // Küçükten büyüğe
+    } else {
+        return;
+    }
+
+    rows.sort((a, b) => {
+        let A = a.children[index].innerText.trim();
+        let B = b.children[index].innerText.trim();
+
+        // "-" varsa en sona at
+        if (A === "-") return 1;
+        if (B === "-") return -1;
+
+        A = parseFloat(A.replace(",", "."));
+        B = parseFloat(B.replace(",", "."));
+
+        return (A - B) * direction;
+    });
+
+    rows.forEach(row => table.appendChild(row));
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

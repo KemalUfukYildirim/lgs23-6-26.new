@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Adıyaman LGS Okulları</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.divTable {
+    display: table;
+    width: 60%;
+      
+    margin: 20px auto;
+    border-collapse: collapse;
+    
+    background: #fff;
+}
+
+.row {
+    display: table-row;
+}
+
+.row:first-child {
+    background: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell {
+    display: table-cell;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+.row:nth-child(even):not(:first-child) {
+    background: #f2f2f2;
+}
+
+.row:not(:first-child):hover {
+    background: #e6f2ff;
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+    .divTable { display: block; }
+    .row { display: block; margin-bottom: 15px; border: 1px solid #ccc; }
+    .row:first-child { display: none; }
+    .cell {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    .cell::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Adıyaman LGS Liseleri</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Okul ara...">
+    <select id="sort">
+        <option value="">Sırala</option>
+        <option value="puan">Taban Puanı (Yüksek → Düşük)</option>
+        <option value="yuzde">Yüzdelik Dilim (Düşük → Yüksek)</option>
+    </select>
+</div>
+
+<div class="divTable" id="table">
+    <div class="row">
+        <div class="cell">Okul Adı</div>
+        <div class="cell">Okul Türü</div>
+        <div class="cell">Öğretim Şekli</div>
+        <div class="cell">Taban Puanı<br>(2026)</div>
+        <div class="cell">Yüzdelik Dilim<br>(2026)</div>
+    </div>
+
+    <!-- 🔽 TÜM ADIYAMAN OKULLARI -->
+
+
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Atatürk Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">493.9643</div>
+        <div class="cell">0.14</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Atatürk Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">484.6862</div>
+        <div class="cell">0.57</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BORNOVA / Bornova Anadolu Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">484.1567</div>
+        <div class="cell">0.59</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Atatürk Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">484.0074</div>
+        <div class="cell">0.6</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BORNOVA / Bornova Anadolu Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">480.1748</div>
+        <div class="cell">0.87</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BORNOVA / Bornova Anadolu Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">476.4021</div>
+        <div class="cell">1.13</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BUCA / Buca İnci-Özer Tırnaklı Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">475.6722</div>
+        <div class="cell">1.21</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / İzmir Kız Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">474.8244</div>
+        <div class="cell">1.26</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARŞIYAKA / Karşıyaka Cihat Kora Anadolu Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">473.0484</div>
+        <div class="cell">1.4</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / İzmir Kız Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">468.1166</div>
+        <div class="cell">1.8</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARŞIYAKA / Karşıyaka Cihat Kora Anadolu Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">463.713</div>
+        <div class="cell">2.25</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BUCA / Buca Fatma Saygın Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">458.4024</div>
+        <div class="cell">2.77</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / ÇİĞLİ / Çiğli Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">456.6927</div>
+        <div class="cell">2.95</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BORNOVA / Yunus Emre Anadolu Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">453.9969</div>
+        <div class="cell">3.23</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARABAĞLAR / Övgü Terzibaşıoğlu Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">451.2875</div>
+        <div class="cell">3.54</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / TİRE / Tire Belgin Atila Çallıoğlu Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">448.0901</div>
+        <div class="cell">3.91</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BORNOVA / Yunus Emre Anadolu Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">447.7347</div>
+        <div class="cell">3.95</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / MENEMEN / Şehit Ahmet Özsoy Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">443.9958</div>
+        <div class="cell">4.38</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARŞIYAKA / Alev Alatlı Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">442.9446</div>
+        <div class="cell">4.51</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / GÜZELBAHÇE / Güzelbahçe 60.Yıl Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">441.7803</div>
+        <div class="cell">4.65</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / GAZİEMİR / Gaziemir Nevvar Salih İşgören Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">441.7594</div>
+        <div class="cell">4.65</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARŞIYAKA / 15 Temmuz Şehitler Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">438.2429</div>
+        <div class="cell">5.1</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / ÖDEMİŞ / Ödemiş Ayhan Kökmen Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">438.2213</div>
+        <div class="cell">5.1</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BERGAMA / Yusuf Kemalettin Perin Fen Lisesi</div>
+        <div class="cell">Fen Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">437.8861</div>
+        <div class="cell">5.15</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARABAĞLAR / İzmir Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">435.1297</div>
+        <div class="cell">5.51</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Konak Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">431.3758</div>
+        <div class="cell">6.02</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / ÇİĞLİ / Sezai Karakoç Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">428.014</div>
+        <div class="cell">6.48</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARABAĞLAR / İzmir Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">427.4635</div>
+        <div class="cell">6.56</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BERGAMA / Bergamalı Kadri Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">424.5715</div>
+        <div class="cell">6.97</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BALÇOVA / Balçova Anadolu Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">420.4342</div>
+        <div class="cell">7.55</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BALÇOVA / Balçova Anadolu Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">419.9835</div>
+        <div class="cell">7.62</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / MENDERES / Menderes Fatma-Ramazan Büküşoğlu Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">415.5091</div>
+        <div class="cell">8.28</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / TORBALI / Torbalı Sema Karhan Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">407.684</div>
+        <div class="cell">9.49</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BUCA / Buca Mehmet Akif Ersoy Sosyal Bilimler Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunmayan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">406.7729</div>
+        <div class="cell">9.63</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / ALİAĞA / Alp Oğuz Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">406.6007</div>
+        <div class="cell">9.66</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / NARLIDERE / Narlıdere Cahide-Ahmet Dalyanoğlu Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">401.3086</div>
+        <div class="cell">10.54</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KEMALPAŞA / Şehit Halil Kantarcı Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">394.4386</div>
+        <div class="cell">11.67</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / ÖDEMİŞ / Ödemiş Ticaret Odası Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">389.4529</div>
+        <div class="cell">12.51</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / TİRE / Tire Kutsan Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">383.8881</div>
+        <div class="cell">13.48</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / URLA / İzmir Cengiz Aytmatov Sosyal Bilimler Lisesi</div>
+        <div class="cell">Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">372.5484</div>
+        <div class="cell">15.52</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / ALİAĞA / Türkiye Odalar ve Borsalar Birliği ALOSBİ Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">362.2427</div>
+        <div class="cell">17.47</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / TİRE / Tire Öğretmen Melahat Aksoy Sosyal Bilimler Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunmayan Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">359.4413</div>
+        <div class="cell">18.01</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / GAZİEMİR / Şehit Mustafa Yaman Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">354.9057</div>
+        <div class="cell">18.92</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / MENEMEN / Şehit Hakan Gülşen Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">354.4393</div>
+        <div class="cell">19.01</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BORNOVA / Bornova Mazhar Zorlu Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">347.8173</div>
+        <div class="cell">20.35</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BERGAMA / Cumhuriyet Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">346.5719</div>
+        <div class="cell">20.61</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / URLA / Urla Hakan Çeken Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">345.9577</div>
+        <div class="cell">20.74</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / ÇEŞME / Hacı Murat-Hatice Özsoy Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">345.2325</div>
+        <div class="cell">20.89</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / ALİAĞA / Türkiye Odalar ve Borsalar Birliği ALOSBİ Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">340.3268</div>
+        <div class="cell">21.93</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / TİRE / Tire Öğretmen Melahat Aksoy Sosyal Bilimler Lisesi</div>
+        <div class="cell">Sosyal Bilimler Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">339.8764</div>
+        <div class="cell">22.03</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / GAZİEMİR / Şehit Mustafa Yaman Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">339.3958</div>
+        <div class="cell">22.13</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / SEFERİHİSAR / Seferihisar Necat Hepkon Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">330.6956</div>
+        <div class="cell">24.04</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / MENEMEN / Şehit Hakan Gülşen Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">323.3175</div>
+        <div class="cell">25.74</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / ALİAĞA / Türkiye Odalar ve Borsalar Birliği ALOSBİ Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">319.5129</div>
+        <div class="cell">26.64</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / SELÇUK / Selçuk Şehit Polis Demet Sezen Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">317.8827</div>
+        <div class="cell">27.03</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARABAĞLAR / İzmir Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">313.5986</div>
+        <div class="cell">28.07</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BAYINDIR / Ülfet Onart Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">308.2047</div>
+        <div class="cell">29.42</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARŞIYAKA / Karşıyaka Zeki Şairoğlu Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">305.3765</div>
+        <div class="cell">30.17</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / SELÇUK / Borsa İstanbul Şehit Ömer Halisdemir Anadolu Lisesi</div>
+        <div class="cell">Anadolu Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">302.0486</div>
+        <div class="cell">31.04</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARŞIYAKA / Karşıyaka Zeki Şairoğlu Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">300.2131</div>
+        <div class="cell">31.53</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Konak Göztepe Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">296.6983</div>
+        <div class="cell">32.46</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BAYRAKLI / Gazeteci Çetin Altan Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">295.2346</div>
+        <div class="cell">32.84</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Konak İbn-i Sina Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">291.5679</div>
+        <div class="cell">33.81</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BAYRAKLI / Gazeteci Çetin Altan Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">291.4374</div>
+        <div class="cell">33.84</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Şehit Ömer Halisdemir Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">288.2806</div>
+        <div class="cell">34.94</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Konak Mithatpaşa Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">285.2866</div>
+        <div class="cell">36.02</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Konak Mithatpaşa Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">277.407</div>
+        <div class="cell">38.84</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / GAZİEMİR / Gaziemir Şehit Serhat Sığnak Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">264.578</div>
+        <div class="cell">43.44</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / ALİAĞA / Aliağa Heydar Aliyev Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">260.2661</div>
+        <div class="cell">44.99</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BERGAMA / Bergama Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">258.665</div>
+        <div class="cell">45.57</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / MENDERES / Şehit Kaymakam Muhammet Fatih Safitürk Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">258.2986</div>
+        <div class="cell">45.7</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / ÖDEMİŞ / Ödemiş Aydınoğlu Mehmet Bey Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">255.1421</div>
+        <div class="cell">46.83</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Konak Mithatpaşa Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">252.1927</div>
+        <div class="cell">47.89</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / ÇİĞLİ / Çiğli 75. Yıl Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">247.5136</div>
+        <div class="cell">49.57</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Konak Çınarlı Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">247.4528</div>
+        <div class="cell">49.59</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KEMALPAŞA / Kemalpaşa Mopak Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">247.373</div>
+        <div class="cell">49.62</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / NARLIDERE / Arkas Narlıdere Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">247.1152</div>
+        <div class="cell">49.71</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / ALİAĞA / Habaş Hamdi Başaran Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">246.083</div>
+        <div class="cell">50.08</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Konak Alsancak Nevvar-Salih İşgören Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">244.3458</div>
+        <div class="cell">50.7</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BORNOVA / Bornova Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">241.7408</div>
+        <div class="cell">51.64</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Konak Alsancak Nevvar-Salih İşgören Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">236.1335</div>
+        <div class="cell">53.65</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Konak Nevvar Salih İşgören Eğitim Kampüsü-5 Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">234.6791</div>
+        <div class="cell">54.17</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARABAĞLAR / İzmir Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">232.5519</div>
+        <div class="cell">55.1</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Konak Çınarlı Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">232.0113</div>
+        <div class="cell">55.37</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / MENEMEN / Menemen Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">229.3569</div>
+        <div class="cell">56.82</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / TORBALI / Torbalı Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">228.8266</div>
+        <div class="cell">57.17</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / 15 Temmuz Şehitleri Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">226.7501</div>
+        <div class="cell">58.53</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Konak Nevvar Salih İşgören Eğitim Kampüsü Çok Programlı Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">218.9355</div>
+        <div class="cell">63.64</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / ALİAĞA / Aliağa Ticaret Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">217.8593</div>
+        <div class="cell">64.34</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BORNOVA / Bornova Mimar Sinan Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">215.5478</div>
+        <div class="cell">65.85</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARABAĞLAR / Karabağlar İTO Vakfı Süleyman Taştekin Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">212.1879</div>
+        <div class="cell">68.05</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Şehit İdari Ataşe Çağlar Yücel Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">211.063</div>
+        <div class="cell">68.79</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARABAĞLAR / Karabağlar İTO Vakfı Süleyman Taştekin Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">207.5069</div>
+        <div class="cell">71.12</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BORNOVA / İzmir Esnaf ve Sanatkarlar Odaları Birliği Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">204.0905</div>
+        <div class="cell">73.35</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Konak Nevvar Salih İşgören Eğitim Kampüsü-5 Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">197.4875</div>
+        <div class="cell">77.67</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / SEFERİHİSAR / Uluslararası Seferihisar İMKB Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">196.9938</div>
+        <div class="cell">77.99</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARABAĞLAR / İzmir Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">195.4278</div>
+        <div class="cell">79.02</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Konak Nevvar Salih İşgören Eğitim Kampüsü-2 Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">194.2105</div>
+        <div class="cell">79.82</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Şehit Ömer Halisdemir Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">194.0711</div>
+        <div class="cell">79.91</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / TORBALI / Ayrancılar Şehit Cengiz Tokur Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">194.0084</div>
+        <div class="cell">79.95</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BAYRAKLI / Bayraklı Hisar Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">193.9526</div>
+        <div class="cell">79.98</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Konak Çınarlı Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">193.861</div>
+        <div class="cell">80.04</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BORNOVA / Şehit Erol Olçok Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">190.2333</div>
+        <div class="cell">82.47</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / ALİAĞA / Şehit Bahattin Elden Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">188.4773</div>
+        <div class="cell">83.74</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BORNOVA / Bornova Mazhar Zorlu Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">186.069</div>
+        <div class="cell">84.46</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BUCA / Buca Necla-Tevfik Karadavut Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">184.7261</div>
+        <div class="cell">84.7</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARABAĞLAR / Necmettin Erbakan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">184.4587</div>
+        <div class="cell">84.75</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BUCA / Buca Necla-Tevfik Karadavut Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">182.9995</div>
+        <div class="cell">85.01</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / GÜZELBAHÇE / Şehit Abdullah Tayyip Olçok Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">173.2205</div>
+        <div class="cell">86.78</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARABAĞLAR / Karabağlar Atatürk Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">172.6884</div>
+        <div class="cell">86.88</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BORNOVA / Selçuk Yaşar Boyacılık Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">171.5793</div>
+        <div class="cell">87.08</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / TORBALI / Torbalı Cumhuriyet Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">170.4552</div>
+        <div class="cell">87.28</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / İzmir Ticaret Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">168.9878</div>
+        <div class="cell">87.54</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / SELÇUK / Selçuk Şehit Er Mehmet Yüce Borsa İstanbul Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">168.8398</div>
+        <div class="cell">87.57</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARABAĞLAR / Karabağlar İTO Vakfı Süleyman Taştekin Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">168.0096</div>
+        <div class="cell">87.72</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BAYRAKLI / Bayraklı Ali Osman Konakçı Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">167.5743</div>
+        <div class="cell">87.8</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BUCA / Süleyman Şah Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">166.2971</div>
+        <div class="cell">88.03</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARŞIYAKA / Şehit Prof. Dr. İlhan Varank Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">163.651</div>
+        <div class="cell">88.51</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARŞIYAKA / Sakize Lahur Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">162.6651</div>
+        <div class="cell">88.69</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BORNOVA / Şehit Erol Olçok Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">161.8781</div>
+        <div class="cell">88.83</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / GAZİEMİR / Abdülhamit Han Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">160.3794</div>
+        <div class="cell">89.1</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARABAĞLAR / Karabağlar Atatürk Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">158.9128</div>
+        <div class="cell">89.36</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / SELÇUK / Selçuk Şehit Er Mehmet Yüce Borsa İstanbul Turizm Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">156.7719</div>
+        <div class="cell">89.75</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / ÇİĞLİ / Çiğli Mehpare Yağcı Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">154.1687</div>
+        <div class="cell">90.22</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARABAĞLAR / Necmettin Erbakan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Erkek</div>
+        <div class="cell">152.5936</div>
+        <div class="cell">90.5</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Konak Çınarlı Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">151.3791</div>
+        <div class="cell">90.72</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BUCA / Süleyman Şah Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Teknik Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">150.4837</div>
+        <div class="cell">90.89</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / Şehit Ömer Halisdemir Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Hazırlık Sınıfı Bulunan Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">146.3175</div>
+        <div class="cell">91.64</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BUCA / Buca Necla-Tevfik Karadavut Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">144.32</div>
+        <div class="cell">92</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KARABAĞLAR / İzmir Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">141.8076</div>
+        <div class="cell">92.45</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / BUCA / Buca Kız Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Anadolu İmam Hatip Lisesi</div>
+        <div class="cell">Kız</div>
+        <div class="cell">141.3746</div>
+        <div class="cell">92.53</div>
+    </div>
+    <div class="row">
+        <div class="cell">İZMİR / KONAK / İzmir Ticaret Mesleki ve Teknik Anadolu Lisesi</div>
+        <div class="cell">Anadolu Meslek Programı</div>
+        <div class="cell">Kız/Erkek</div>
+        <div class="cell">138.9003</div>
+        <div class="cell">92.98</div>
+    </div>
+</div>
+   
+
+
+<script>
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const table = document.getElementById("table");
+
+/* Arama (aynı kalabilir) */
+search.addEventListener("input", () => {
+    const val = search.value.toLowerCase();
+    document.querySelectorAll("#table .row:not(:first-child)").forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(val) ? "" : "none";
+    });
+});
+
+/* ✅ DÜZELTİLMİŞ SIRALAMA */
+sort.addEventListener("change", () => {
+    const rows = Array.from(table.querySelectorAll(".row")).slice(1);
+
+    let index;
+    let direction;
+
+    if (sort.value === "puan") {
+        index = 4;        // Taban puanı sütunu
+        direction = -1;   // Büyükten küçüğe
+    } else if (sort.value === "yuzde") {
+        index = 5;        // Yüzdelik sütunu
+        direction = 1;    // Küçükten büyüğe
+    } else {
+        return;
+    }
+
+    rows.sort((a, b) => {
+        let A = a.children[index].innerText.trim();
+        let B = b.children[index].innerText.trim();
+
+        // "-" varsa en sona at
+        if (A === "-") return 1;
+        if (B === "-") return -1;
+
+        A = parseFloat(A.replace(",", "."));
+        B = parseFloat(B.replace(",", "."));
+
+        return (A - B) * direction;
+    });
+
+    rows.forEach(row => table.appendChild(row));
+});
+</script>
+
+</body>
+</html>
+

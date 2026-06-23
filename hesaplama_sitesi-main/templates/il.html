@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-control" content="public">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim - LGS Puan Hesaplama</title> <!-- Sayfa başlığını İletişim olarak güncelledik -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="icon"
+          type="image/svg+xml"
+          href="{{ url_for('static', filename='favicon.svg.png') }}">
+    <style>
+        /* Bu stil bloğu, footer'ı sayfanın altına sabitlemek için eklenmiştir */
+        body {
+            display: flex; /* Body'yi bir flex konteyner yapar */
+            flex-direction: column; /* İçerikleri dikey olarak sıralar */
+            min-height: 100vh; /* Body'nin minimum yüksekliğini ekran yüksekliği kadar yapar */
+            margin: 0; /* Varsayılan marjinleri kaldırır */
+            padding: 0; /* Varsayılan paddingleri kaldırır */
+        }
+
+        .main-content-wrapper {
+            flex-grow: 1; /* Bu div'in mümkün olan tüm boş alanı kaplamasını sağlar, böylece footer aşağı itilir */
+            padding: 20px; /* İçeriğe biraz boşluk ekler */
+            max-width: 800px; /* İçeriğin maksimum genişliğini sınırlar */
+            margin: 0 auto; /* İçeriği yatayda ortalar */
+            box-sizing: border-box; /* Padding'in genişliğe dahil edilmesini sağlar */
+        }
+
+        footer {
+            /* Footer'ın kendi stilleri zaten vardı, ek olarak */
+            width: 100%; /* Footer'ın tam genişliği kaplamasını sağlar */
+            box-sizing: border-box; /* Padding'in genişliğe dahil edilmesini sağlar */
+        }
+
+        /* Başlığın body içine taşınması nedeniyle ek stil ayarlaması */
+        #iletisim-title {
+            text-align: center;
+            color: #fd4e19;
+            font-size: 2.2em;
+            margin-bottom: 20px; /* Başlık ile paragraf arasına boşluk */
+            letter-spacing: 1px;
+            margin-top: 20px; /* Sayfanın üstünden boşluk */
+        }
+
+        /* İçerik paragrafları için genel stil */
+        .main-content-wrapper p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* Alt başlıklar için stil */
+        .main-content-wrapper h3 {
+            color: #0054d3;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        /* İletişim bilgileri için özel stil */
+        .contact-info {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        .contact-info p {
+            margin: 8px 0;
+        }
+        .contact-info a {
+            color: #0054d3;
+            text-decoration: none;
+        }
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer bağlantılarının daha düzgün görünmesi için */
+        footer p {
+            margin: 5px 0; /* Footer içindeki paragraflar arasına boşluk */
+        }
+        footer a {
+            color: white; /* Bağlantı rengini beyaz yapar */
+            text-decoration: none; /* Alt çizgiyi kaldırır */
+            margin: 0 10px; /* Bağlantılar arasına yatay boşluk */
+            display: inline-block; /* Bağlantıların yan yana durmasını sağlar */
+        }
+        footer a:hover {
+            text-decoration: underline; /* Üzerine gelince alt çizgi ekler */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Başlığı <body> içine taşıdık -->
+    <h2 id="iletisim-title">İletişim</h2>
+
+    <!-- Sayfanın ana içeriği için bir sarmalayıcı div ekledik -->
+    <div class="main-content-wrapper">
+        <p>
+            LGS Puan Hesaplama web sitesi ile ilgili her türlü soru, görüş, öneri veya geri bildiriminiz için bizimle iletişime geçebilirsiniz. Geri bildirimleriniz, hizmet kalitemizi artırmamız için büyük önem taşımaktadır.
+        </p>
+
+        
+            
+
+
+        <h3>Geri Bildirim Formu (Örnek)</h3>
+        <p>
+            Aşağıdaki örnek formu kullanarak da bize mesaj gönderebilirsiniz. Lütfen tüm alanları eksiksiz doldurunuz.
+        </p>
+        <!-- Bu kısım sadece bir örnek form yer tutucusudur.
+             Gerçek bir form için Flask tarafında bir POST rotası ve form işleme mantığı gereklidir.
+             Ayrıca, formun gönderimi için JavaScript kullanılması önerilir. -->
+        <form action="#" method="POST">
+            <p><label for="adsoyad">Adınız Soyadınız:</label><br>
+            <input type="text" id="adsoyad" name="adsoyad" required style="width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;"></p>
+
+            <p><label for="eposta">E-posta Adresiniz:</label><br>
+            <input type="email" id="eposta" name="eposta" required style="width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;"></p>
+
+            <p><label for="konu">Konu:</label><br>
+            <input type="text" id="konu" name="konu" required style="width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;"></p>
+
+            <p><label for="mesaj">Mesajınız:</label><br>
+            <textarea id="mesaj" name="mesaj" rows="5" required style="width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; resize: vertical;"></textarea></p>
+
+            <p><button type="submit" style="background-color: #0054d3; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer;">Mesaj Gönder</button></p>
+        </form>
+    </div>
+<div class="ad-slot4"></div>
+    <!-- Footer -->
+
+<footer style="background: linear-gradient(135deg, #018021 0%, #018021 100%); border-top: 3px solid #018021; padding: 15px 10px; margin-top: 20px; margin-bottom: 200px; border-radius: 15px; max-width: 70%; margin-left: auto; margin-right: auto;">
+    <div style="max-width: 100%; margin: 0 auto;">
+        <p style="margin: 0 0 10px 0; font-size: 14px; text-align: center;">
+            <a href="{{ url_for('hak') }}" title="hak" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Hakkımızda</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('ks') }}" title="ks" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Kullanıcı Sözleşmesi</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('gı') }}" title="gı" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Gizlilik İlkeleri</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('il') }}" title="il" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">İletişim</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('lise') }}" title="lise" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Lise taban puanları</a>
+            <span style="margin: 0 8px; color: #95a5a6;">•</span>
+            <a href="{{ url_for('index') }}" title="il" style="color: #ecf0f1; text-decoration: none; font-weight: 600;">Lgs Puan Hesaplama</a>
+            
+        </p>
+        <p style="margin: 0; font-size: 12px; text-align: center; color: #bdc3c7;">&#169; 2024 Lgs puan hesapla.com</p>
+    </div>
+</footer>
+
+</body>
+</html>
